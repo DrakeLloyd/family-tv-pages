@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Blank Space Apparel Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #faf8f4;
+        --surface: #ffffff;
+        --surface-2: #f1ede3;
+        --ink: #22364f;
+        --ink-soft: #46586c;
+        --line: #ddd5c6;
+        --accent: #263d59;
+        --accent-ink: #ffffff;
+        --accent-soft: #e7eef3;
+        --sun: #f05a08;
+        --sun-bright: #ffb066;
+        --tan: #c9a989;
+        --tan-soft: #f4ecdc;
+        --track: #e2e7ea;
+        /* Mountain layers, back to front — matched to the booth wall */
+        --mtn-tan: #c9a989;
+        --mtn-sky: #a9c7d6;
+        --mtn-dusty: #7ba5bc;
+        --mtn-slate: #61798c;
+        --mtn-dark: #476173;
+        --shadow: 0 1px 3px rgba(34, 54, 79, 0.08), 0 6px 18px rgba(34, 54, 79, 0.05);
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.5;
+      }
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 28px 20px 0;
+      }
+      h2 {
+        font-size: 1.35rem;
+        font-weight: 700;
+        margin: 0 0 4px;
+        color: var(--ink);
+      }
+      .section-sub {
+        color: var(--ink-soft);
+        font-size: 0.98rem;
+        margin: 0 0 16px;
+      }
+
+      /* ---------- Brand hero header ---------- */
+      .hero {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        margin-bottom: 16px;
+      }
+      .hero-text {
+        text-align: center;
+        padding: 30px 24px 4px;
+      }
+      .hero h1 { margin: 0; font-weight: 400; }
+      .hero .script {
+        display: block;
+        font-family: "Yellowtail", "Segoe Script", cursive;
+        font-size: 3.4rem;
+        line-height: 1.05;
+        color: var(--ink);
+      }
+      .hero .caps {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        margin-top: 8px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        letter-spacing: 0.34em;
+        text-indent: 0.34em;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+      .hero .caps::before,
+      .hero .caps::after {
+        content: "";
+        height: 2px;
+        width: 52px;
+        background: var(--ink);
+        opacity: 0.55;
+      }
+      .hero-tag {
+        margin: 12px auto 2px;
+        color: var(--ink-soft);
+        font-size: 1rem;
+        max-width: 34em;
+      }
+      .hero-mountains { display: block; width: 100%; height: auto; margin-top: 6px; }
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 6px 24px;
+        padding: 0 4px 16px;
+        border-bottom: 2px solid var(--ink);
+        margin-bottom: 22px;
+      }
+      .who { margin: 0; color: var(--ink-soft); font-size: 1rem; }
+      .who strong { color: var(--ink); }
+      .asof {
+        margin: 0;
+        text-align: right;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+        line-height: 1.45;
+      }
+      .asof strong { color: var(--ink); display: block; font-size: 1rem; }
+
+      /* ---------- Profit summary banner ---------- */
+      .banner {
+        background: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 26px 28px 24px;
+        box-shadow: var(--shadow);
+        margin-bottom: 26px;
+      }
+      .banner .label {
+        font-weight: 700;
+        font-size: 0.92rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+      .banner .big {
+        font-size: 2.6rem;
+        font-weight: 800;
+        line-height: 1.1;
+        margin: 6px 0 4px;
+        color: var(--sun);
+      }
+      .banner p { margin: 0 0 18px; font-size: 1.08rem; max-width: 34em; }
+      .banner-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 20px;
+      }
+      .banner-stat {
+        background: var(--surface-2);
+        border-radius: 8px;
+        padding: 12px 14px;
+      }
+      .banner-stat .n { font-size: 1.5rem; font-weight: 700; line-height: 1.15; color: var(--ink); }
+      .banner-stat .t { font-size: 0.92rem; color: var(--ink-soft); }
+
+      /* ---------- Cards & sections ---------- */
+      section { margin-bottom: 30px; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+        padding: 22px 24px;
+      }
+      .duo {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-bottom: 30px;
+      }
+      .duo .card { margin: 0; }
+      .stat-label {
+        font-weight: 700;
+        font-size: 0.9rem;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+      .stat-big {
+        font-size: 2.6rem;
+        font-weight: 800;
+        line-height: 1.1;
+        margin: 4px 0 2px;
+        color: var(--ink);
+      }
+      .stat-note { color: var(--ink-soft); font-size: 0.98rem; margin: 0; }
+
+      table.ledger {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 1.05rem;
+      }
+      table.ledger td {
+        padding: 9px 4px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      table.ledger td:last-child {
+        text-align: right;
+        font-weight: 600;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      table.ledger tr.total td {
+        border-bottom: none;
+        border-top: 2px solid var(--ink);
+        font-weight: 700;
+        font-size: 1.15rem;
+        padding-top: 12px;
+      }
+      table.ledger tr.total td:last-child { color: var(--sun); }
+      .neg { color: inherit; }
+
+      ul.payouts { list-style: none; margin: 0; padding: 0; }
+      ul.payouts li {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        padding: 11px 4px;
+        border-bottom: 1px solid var(--line);
+        font-size: 1.08rem;
+      }
+      ul.payouts li:last-child { border-bottom: none; }
+      ul.payouts .amt { font-weight: 700; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+      ul.payouts .date { color: var(--ink-soft); }
+      .payout-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-top: 2px solid var(--ink);
+        padding: 12px 4px 0;
+        font-weight: 700;
+        font-size: 1.15rem;
+      }
+      .payout-total .amt { color: var(--sun); font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+
+      .cost-note {
+        background: var(--tan-soft);
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin-top: 16px;
+        font-size: 0.98rem;
+      }
+      .cost-note p { margin: 0; }
+
+      /* ---------- Inventory ---------- */
+      .inv-flex {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        flex-wrap: wrap;
+      }
+      .donut-wrap { flex: 0 0 auto; margin: 0 auto; }
+      .inv-legend { flex: 1 1 240px; min-width: 230px; }
+      .inv-row {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .inv-row:last-child { border-bottom: none; }
+      .swatch { width: 14px; height: 14px; border-radius: 4px; flex: 0 0 auto; position: relative; top: 1px; }
+      .sw-active { background: var(--mtn-dusty); }
+      .sw-sold { background: var(--tan); }
+      .inv-row .n { font-size: 1.7rem; font-weight: 800; line-height: 1; }
+      .inv-row .t { color: var(--ink-soft); }
+      .inv-total { font-size: 1.05rem; color: var(--ink-soft); margin-top: 14px; }
+      .inv-total strong { color: var(--ink); font-size: 1.2rem; }
+
+      /* ---------- Trend & forecast ---------- */
+      .trend-wrap { margin: 18px 0 6px; }
+      .trend-note {
+        background: var(--surface-2);
+        border-radius: 8px;
+        padding: 14px 16px;
+        font-size: 1rem;
+        margin-top: 16px;
+      }
+      .trend-note p { margin: 0 0 8px; }
+      .trend-note p:last-child { margin-bottom: 0; }
+      .forecast-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-top: 18px;
+      }
+      .forecast-box {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 16px;
+        background: var(--surface);
+      }
+      .forecast-box .fb-label {
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+      .forecast-box .fb-big {
+        font-size: 1.9rem;
+        font-weight: 800;
+        line-height: 1.1;
+        margin: 6px 0 4px;
+      }
+      .forecast-box .fb-sub { color: var(--ink-soft); font-size: 0.98rem; margin: 0; }
+      .forecast-total {
+        margin-top: 14px;
+        background: var(--accent-soft);
+        border-radius: 8px;
+        padding: 16px;
+        font-size: 1.08rem;
+      }
+      .forecast-total strong { font-size: 1.2rem; }
+      .estimate-label {
+        display: inline-block;
+        background: var(--tan-soft);
+        color: var(--ink);
+        font-weight: 700;
+        font-size: 0.92rem;
+        padding: 6px 10px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+
+      /* ---------- What-if ---------- */
+      .whatif-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 16px;
+      }
+      .whatif-box {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 16px;
+        text-align: left;
+      }
+      .whatif-box.highlight { background: var(--accent-soft); border-color: var(--mtn-dusty); }
+      .whatif-box .wb-label { font-weight: 700; font-size: 0.95rem; color: var(--ink-soft); }
+      .whatif-box .wb-big {
+        font-size: 1.85rem;
+        font-weight: 800;
+        line-height: 1.1;
+        margin: 6px 0 4px;
+      }
+      .whatif-box.highlight .wb-big { color: var(--sun); }
+      .whatif-box .wb-sub { color: var(--ink-soft); font-size: 0.95rem; margin: 0; }
+      .whatif-framing {
+        margin-top: 16px;
+        background: var(--tan-soft);
+        border-radius: 8px;
+        padding: 14px 16px;
+        font-size: 1.05rem;
+      }
+      .whatif-framing p { margin: 0; }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+        color: var(--ink-soft);
+        font-size: 0.97rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 24px;
+        justify-content: space-between;
+      }
+      .tagline {
+        text-align: center;
+        margin: 20px 0 0;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        font-size: 0.95rem;
+        color: var(--ink);
+      }
+      .foot-mountains { display: block; width: 100%; height: auto; margin-top: 10px; }
+
+      @media (max-width: 620px) {
+        .wrap { padding: 20px 14px 0; }
+        .hero-text { padding: 24px 16px 2px; }
+        .hero .script { font-size: 2.6rem; }
+        .hero .caps { font-size: 0.92rem; letter-spacing: 0.26em; text-indent: 0.26em; }
+        .hero .caps::before, .hero .caps::after { width: 30px; }
+        .asof { text-align: left; }
+        .banner { padding: 22px 18px 20px; }
+        .banner .big { font-size: 2.1rem; }
+        .banner-grid { grid-template-columns: 1fr; gap: 10px; }
+        .duo { grid-template-columns: 1fr; }
+        .stat-big { font-size: 2.2rem; }
+        .card { padding: 18px 16px; }
+        .inv-flex { gap: 18px; }
+        .forecast-grid { grid-template-columns: 1fr; }
+        .whatif-grid { grid-template-columns: 1fr; }
+      }
+
+      @media print {
+        body { background: #fff; }
+        .wrap { max-width: none; padding: 0; }
+        .card, .banner, .hero { box-shadow: none; }
+        .hero, .banner { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+        section, .duo { break-inside: avoid; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="hero">
+        <div class="hero-text">
+          <h1><span class="script">Blank Space</span><span class="caps">Apparel Dashboard</span></h1>
+          <p class="hero-tag">Perfect for screen printing, embroidery, &amp; DTF — Booth Y7 at Alyssa&rsquo;s Antique Depot</p>
+        </div>
+        <svg class="hero-mountains" viewBox="0 0 880 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <!-- Back range: tan -->
+          <path d="M0,86 L70,52 L132,78 L205,40 L276,74 L350,54 L430,82 L512,46 L586,76 L662,50 L736,80 L812,56 L880,84 L880,150 L0,150 Z" fill="var(--mtn-tan)"></path>
+          <!-- Orange sun, low behind the ranges, peeking over on the right like the sign -->
+          <circle cx="716" cy="72" r="27" fill="var(--sun)"></circle>
+          <!-- Light sky blue -->
+          <path d="M0,100 L82,72 L152,98 L236,66 L316,100 L396,78 L482,104 L562,74 L642,102 L726,80 L802,106 L880,88 L880,150 L0,150 Z" fill="var(--mtn-sky)"></path>
+          <!-- Dusty blue -->
+          <path d="M0,114 L92,88 L172,112 L262,84 L346,114 L442,92 L532,116 L622,90 L706,114 L792,94 L880,116 L880,150 L0,150 Z" fill="var(--mtn-dusty)"></path>
+          <!-- Slate -->
+          <path d="M0,128 L112,106 L224,128 L332,104 L452,130 L562,108 L682,130 L792,110 L880,128 L880,150 L0,150 Z" fill="var(--mtn-slate)"></path>
+          <!-- Front range: dark slate -->
+          <path d="M0,140 L150,124 L310,142 L480,126 L650,142 L880,128 L880,150 L0,150 Z" fill="var(--mtn-dark)"></path>
+        </svg>
+      </header>
+
+      <div class="meta-row">
+        <p class="who"><strong>Kimberely Lloyd</strong> · Booth Y7 · Consignor #141<br />
+        Alyssa's Antique Depot · 4586 Chumuckla Hwy, Pace, FL</p>
+        <p class="asof"><strong>Data as of Dec 13, 2026</strong>
+        Updates Sunday evenings</p>
+      </div>
+
+      <!-- Profit summary -->
+      <div class="banner" role="region" aria-label="Profit summary">
+        <div class="label">Profit so far</div>
+        <div class="big">$779.37</div>
+        <p>Your true profit to date — after all expenses, including the $450 in setup costs. Up $26.10 this week, even though it was a very slow week with just 4 items sold.</p>
+        <div class="banner-grid">
+          <div class="banner-stat">
+            <div class="n">$1,229.37</div>
+            <div class="t">Portal net earnings (after store share &amp; fees)</div>
+          </div>
+          <div class="banner-stat">
+            <div class="n">−$450.00</div>
+            <div class="t">Less: setup expenses</div>
+          </div>
+          <div class="banner-stat">
+            <div class="n">$779.37</div>
+            <div class="t">True net income to date</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current balance -->
+      <div class="duo">
+        <div class="card">
+          <div class="stat-label">Money owed to you right now</div>
+          <div class="stat-big">$51.45</div>
+          <p class="stat-note">Your current balance at the store — December&rsquo;s earnings so far, coming to you in the next payout. The balance is low because November&rsquo;s earnings of $388.39 were paid out to you on Dec 1. December&rsquo;s $93.50 rent and access fee hasn&rsquo;t posted yet — it posts at month-end, so this balance will drop by that amount when it does.</p>
+        </div>
+        <div class="card">
+          <div class="stat-label">Store credit</div>
+          <div class="stat-big">$0.00</div>
+          <p class="stat-note">No store credit on your account at the moment.</p>
+        </div>
+      </div>
+
+      <!-- This week -->
+      <section class="card" aria-labelledby="week-h">
+        <h2 id="week-h">This week — Dec 7–13, 2026</h2>
+        <p class="section-sub">Monday through Sunday · 4 items sold this week · No payout this week</p>
+        <table class="ledger">
+          <tr><td>Sales total</td><td>$29.00</td></tr>
+          <tr><td>Store&rsquo;s share (10%)</td><td class="neg">−$2.90</td></tr>
+          <tr><td>Your share before fees</td><td>$26.10</td></tr>
+          <tr><td>Fees &amp; adjustments (none this week)</td><td>$0.00</td></tr>
+          <tr class="total"><td>Your net for the week</td><td>$26.10</td></tr>
+        </table>
+        <p class="stat-note" style="margin-top:14px;">A very slow week — just 4 items sold for $29.00, below the typical $40–$80 range. Monday brought 1 sale for $7.00 and Wednesday 3 sales for $22.00; Tuesday, Thursday, Friday, Saturday, and Sunday had no sales at all. No fees came out this week, so the full $26.10 was added to your balance.</p>
+      </section>
+
+      <!-- This month -->
+      <section class="card" aria-labelledby="month-h">
+        <h2 id="month-h">This month — December 2026 (so far)</h2>
+        <p class="section-sub">Dec 1–13 · 14 items sold so far this month · Payout of $388.39 on Dec 1 (November&rsquo;s earnings)</p>
+        <table class="ledger">
+          <tr><td>Sales total</td><td>$57.15</td></tr>
+          <tr><td>Store&rsquo;s share (10%)</td><td class="neg">−$5.70</td></tr>
+          <tr><td>Your share before fees</td><td>$51.45</td></tr>
+          <tr><td>Fees &amp; adjustments (rent &amp; access fee not yet charged)</td><td>$0.00</td></tr>
+          <tr class="total"><td>Your earnings so far this month</td><td>$51.45</td></tr>
+        </table>
+        <p class="stat-note" style="margin-top:14px;">December has been slow so far — 14 items sold for $57.15 in the first two weeks. December&rsquo;s booth rent ($90.50) and access fee ($3.00) haven&rsquo;t posted yet; they post at month-end, so December&rsquo;s net will drop by $93.50 when they do. November is final: 178 items sold for $535.43, and after its $93.50 rent and access fee, November&rsquo;s net came to <strong>$388.39</strong> — up <strong>154.9%</strong> from October and your second-best month yet, behind only September. That $388.39 was paid out on Dec 1, which is why your current balance is just $51.45.</p>
+      </section>
+
+      <!-- Payouts -->
+      <section class="card" aria-labelledby="pay-h">
+        <h2 id="pay-h">Payouts you&rsquo;ve received</h2>
+        <p class="section-sub">Paid out around the 1st of each month</p>
+        <ul class="payouts">
+          <li><span class="date">December 1, 2026</span><span class="amt">$388.39</span></li>
+          <li><span class="date">November 2, 2026</span><span class="amt">$152.37</span></li>
+          <li><span class="date">October 2, 2026</span><span class="amt">$481.12</span></li>
+          <li><span class="date">September 1, 2026</span><span class="amt">$122.05</span></li>
+          <li><span class="date">August 3, 2026</span><span class="amt">$33.99</span></li>
+        </ul>
+        <div class="payout-total"><span>Total paid to you</span><span class="amt">$1,177.92</span></div>
+      </section>
+
+      <!-- Costs -->
+      <section class="card" aria-labelledby="cost-h">
+        <h2 id="cost-h">Your regular monthly costs</h2>
+        <p class="section-sub">Taken out automatically in the portal before your payout</p>
+        <table class="ledger">
+          <tr><td>Booth Y7 rent</td><td>$90.50 / month</td></tr>
+          <tr><td>Consignor Access fee</td><td>$3.00 / month</td></tr>
+          <tr class="total"><td>Total each month</td><td>$93.50</td></tr>
+        </table>
+        <div class="cost-note">
+          <p><strong>One-time notes from getting started:</strong> July&rsquo;s rent was prorated at $46.71, and your first month included a $90.50 rent credit — both already counted in the totals below.</p>
+        </div>
+
+        <h3 style="font-size: 1.15rem; margin: 22px 0 4px;">Fees charged so far, by month</h3>
+        <table class="ledger">
+          <tr><td>July 2026 — $90.50 rent credit, minus $46.71 prorated rent, $90.50 booth rent &amp; $3.00 access fee</td><td class="neg">−$49.71</td></tr>
+          <tr><td>August 2026 — booth rent &amp; access fee</td><td class="neg">−$93.50</td></tr>
+          <tr><td>September 2026 — booth rent &amp; access fee</td><td class="neg">−$93.50</td></tr>
+          <tr><td>October 2026 — booth rent &amp; access fee (charged Oct 31)</td><td class="neg">−$93.50</td></tr>
+          <tr><td>November 2026 — booth rent &amp; access fee (charged Nov 30)</td><td class="neg">−$93.50</td></tr>
+          <tr class="total"><td>Total fees &amp; adjustments so far (net)</td><td>−$423.71</td></tr>
+        </table>
+      </section>
+
+      <!-- Inventory -->
+      <section class="card" aria-labelledby="inv-h">
+        <h2 id="inv-h">Your listings at the store</h2>
+        <p class="section-sub">291 total listings since starting in July 2026</p>
+        <div class="inv-flex">
+          <div class="donut-wrap">
+            <svg width="190" height="190" viewBox="0 0 190 190" role="img" aria-label="Donut chart: 152 active listings, 139 sold-out listings, out of 291 total listings">
+              <circle cx="95" cy="95" r="72" fill="none" stroke="var(--track)" stroke-width="26" />
+              <!-- Circumference 2πr ≈ 452.4. Active: 152/291 = 52.2% → 236.3. Sold: 139/291 = 47.8% → 216.1, starting after the active arc (rotate −90 + 188.0 = 98.0). -->
+              <circle cx="95" cy="95" r="72" fill="none" stroke="var(--mtn-dusty)" stroke-width="26"
+                      stroke-dasharray="236.3 452.4" transform="rotate(-90 95 95)" />
+              <circle cx="95" cy="95" r="72" fill="none" stroke="var(--tan)" stroke-width="26"
+                      stroke-dasharray="216.1 452.4" transform="rotate(98.0 95 95)" />
+              <text x="95" y="90" text-anchor="middle" font-weight="800" font-size="34" fill="var(--ink)">291</text>
+              <text x="95" y="116" text-anchor="middle" font-size="14" fill="var(--ink-soft)">listings</text>
+            </svg>
+          </div>
+          <div class="inv-legend">
+            <div class="inv-row">
+              <span class="swatch sw-active"></span>
+              <span class="n">152</span>
+              <span class="t">active listings — still for sale in Booth Y7</span>
+            </div>
+            <div class="inv-row">
+              <span class="swatch sw-sold"></span>
+              <span class="n">139</span>
+              <span class="t">sold-out listings since July</span>
+            </div>
+            <p class="inv-total"><strong>763</strong> items sold since July — that&rsquo;s the total sales count.</p>
+            <p class="inv-total">A listing can hold several items, so it only shows as sold out when the last one sells — that&rsquo;s why items sold (763) are higher than sold-out listings (139). This week, 14 net new listings were added and 1 more listing sold out.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Since the start -->
+      <section class="card" aria-labelledby="all-h">
+        <h2 id="all-h">Since the start — July to Dec 13, 2026</h2>
+        <p class="section-sub">The full picture, before payouts are taken out</p>
+        <table class="ledger">
+          <tr><td>Everything sold for</td><td>$1,836.72</td></tr>
+          <tr><td>Store&rsquo;s share (10%)</td><td class="neg">−$183.64</td></tr>
+          <tr><td>Your share before fees</td><td>$1,653.08</td></tr>
+          <tr><td>Fees &amp; adjustments (rent, access fee — net, see below)</td><td class="neg">−$423.71</td></tr>
+          <tr><td>Portal net earnings (after store split and portal fees/rent)</td><td>$1,229.37</td></tr>
+          <tr><td>Less: setup expenses</td><td class="neg">−$450.00</td></tr>
+          <tr class="total"><td>True net income / profit to date</td><td>$779.37</td></tr>
+        </table>
+        <p class="stat-note" style="margin-top:14px;">Of the $1,229.37 in portal net earnings, <strong>$1,177.92</strong> has already been paid out to you and <strong>$51.45</strong> is your current balance. After deducting the $450 setup expenses, your true profit to date is <strong>$779.37</strong>.</p>
+        <p class="stat-note" style="margin-top:8px;">Fees are shown net: gross rent and access charges were $467.50 (five months of $90.50 booth rent plus $3.00 access fee, July–November), less July&rsquo;s $90.50 first-month rent credit and plus $46.71 prorated July rent — a net $43.79 credit in your favor — for $423.71 in total.</p>
+      </section>
+
+      <!-- Weekly revenue -->
+      <section class="card" aria-labelledby="weekly-h">
+        <h2 id="weekly-h">Weekly Revenue</h2>
+        <p class="section-sub">What the booth sold each week (Mon–Sun)</p>
+
+        <div class="trend-wrap">
+          <svg width="100%" height="320" viewBox="0 0 720 320" role="img" aria-label="Line chart of weekly revenue (sold price) by week starting Monday: Jul 20 $31.00, Jul 27 $65.00, Aug 3 $77.00, Aug 10 $41.00, Aug 17 $74.00, Aug 24 $42.00, Aug 31 $80.50, Sep 7 $59.50, Sep 14 $406.00 highest week, Sep 21 $71.95, Sep 28 $60.99, Oct 5 $27.00, Oct 12 $45.00, Oct 19 $61.20, Oct 26 $102.00, Nov 2 $92.00, Nov 9 $229.53, Nov 16 $67.50, Nov 23 $146.40, Nov 30 $28.15, Dec 7 $29.00 latest week. Series totals 763 sales and $1,836.72." style="display:block; max-width:100%; height:auto;">
+            <!-- Gridlines and y-axis labels -->
+            <line x1="60" y1="240" x2="696" y2="240" stroke="var(--line)" stroke-width="2"></line>
+            <line x1="60" y1="195.6" x2="696" y2="195.6" stroke="var(--line)" stroke-width="1"></line>
+            <line x1="60" y1="151.1" x2="696" y2="151.1" stroke="var(--line)" stroke-width="1"></line>
+            <line x1="60" y1="106.7" x2="696" y2="106.7" stroke="var(--line)" stroke-width="1"></line>
+            <line x1="60" y1="62.2" x2="696" y2="62.2" stroke="var(--line)" stroke-width="1"></line>
+            <text x="52" y="244" text-anchor="end" font-size="13" fill="var(--ink-soft)">$0</text>
+            <text x="52" y="199.6" text-anchor="end" font-size="13" fill="var(--ink-soft)">$100</text>
+            <text x="52" y="155.1" text-anchor="end" font-size="13" fill="var(--ink-soft)">$200</text>
+            <text x="52" y="110.7" text-anchor="end" font-size="13" fill="var(--ink-soft)">$300</text>
+            <text x="52" y="66.2" text-anchor="end" font-size="13" fill="var(--ink-soft)">$400</text>
+
+            <!-- Area fill under the line -->
+            <path d="M60,226.2 L91.8,211.1 L123.6,205.8 L155.4,221.8 L187.2,207.1 L219,221.3 L250.8,204.2 L282.6,213.6 L314.4,59.6 L346.2,208 L378,212.9 L409.8,228 L441.6,220 L473.4,212.8 L505.2,194.7 L537,199.1 L568.8,138 L600.6,210 L632.4,174.9 L664.2,227.5 L696,227.1 L696,240 L60,240 Z" fill="var(--mtn-sky)" opacity="0.35"></path>
+            <!-- Revenue line -->
+            <path d="M60,226.2 L91.8,211.1 L123.6,205.8 L155.4,221.8 L187.2,207.1 L219,221.3 L250.8,204.2 L282.6,213.6 L314.4,59.6 L346.2,208 L378,212.9 L409.8,228 L441.6,220 L473.4,212.8 L505.2,194.7 L537,199.1 L568.8,138 L600.6,210 L632.4,174.9 L664.2,227.5 L696,227.1" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path>
+
+            <!-- Data points -->
+            <circle cx="60" cy="226.2" r="3.5" fill="var(--accent)"></circle>
+            <circle cx="91.8" cy="211.1" r="3.5" fill="var(--accent)"></circle>
+            <circle cx="123.6" cy="205.8" r="3.5" fill="var(--accent)"></circle>
+            <circle cx="155.4" cy="221.8" r="3.5" fill="var(--accent)"></circle>
+            <circle cx="187.2" cy="207.1" r="3.5" fill="var(--accent)"></circle>
+            <circle cx="219" cy="221.3" r="3.5" fill="var(--accent)"></circle>
+            <circle cx="250.8" cy="204.2" r="3.5" fill="var(--accent)"></circle>
+            <circle cx="282.6" cy="213.6" r="3.5" fill="var(--accent)"></circle>
+            <circle cx="314.4" cy="59.6" r="6" fill="var(--sun)" stroke="#ffffff" stroke-width="2"></circle>
+            <circle cx="346.2" cy="208" r="3.5" fill="var(--accent)"></circle>
+            <circle cx="378" cy="212.9" r="3.5" fill="var(--accent)"></circle>
+            <circle cx="409.8" cy="228" r="3.5" fill="var(--accent)"></circle>
+            <circle cx="441.6" cy="220" r="3.5" fill="var(--accent)"></circle>
+            <circle cx="473.4" cy="212.8" r="3.5" fill="var(--accent)"></circle>
+            <circle cx="505.2" cy="194.7" r="3.5" fill="var(--accent)"></circle>
+            <circle cx="537" cy="199.1" r="3.5" fill="var(--accent)"></circle>
+            <circle cx="568.8" cy="138" r="3.5" fill="var(--accent)"></circle>
+            <circle cx="600.6" cy="210" r="3.5" fill="var(--accent)"></circle>
+            <circle cx="632.4" cy="174.9" r="3.5" fill="var(--accent)"></circle>
+            <circle cx="664.2" cy="227.5" r="3.5" fill="var(--accent)"></circle>
+            <circle cx="696" cy="227.1" r="3.5" fill="var(--accent)"></circle>
+
+            <!-- Highest and latest value labels -->
+            <text x="314.4" y="40" text-anchor="middle" font-weight="800" font-size="17" fill="var(--sun)">$406.00</text>
+            <text x="568.8" y="121" text-anchor="middle" font-weight="700" font-size="15" fill="var(--ink)">$229.53</text>
+            <text x="632.4" y="158" text-anchor="middle" font-weight="700" font-size="15" fill="var(--ink)">$146.40</text>
+            <text x="696" y="212" text-anchor="end" font-weight="700" font-size="15" fill="var(--ink)">$29.00</text>
+
+            <!-- X-axis labels (week starting dates, rotated to fit) -->
+            <text x="60" y="252" text-anchor="end" font-size="12.5" fill="var(--ink)" transform="rotate(-35 60 252)">Jul 20</text>
+            <text x="91.8" y="252" text-anchor="end" font-size="12.5" fill="var(--ink)" transform="rotate(-35 91.8 252)">Jul 27</text>
+            <text x="123.6" y="252" text-anchor="end" font-size="12.5" fill="var(--ink)" transform="rotate(-35 123.6 252)">Aug 3</text>
+            <text x="155.4" y="252" text-anchor="end" font-size="12.5" fill="var(--ink)" transform="rotate(-35 155.4 252)">Aug 10</text>
+            <text x="187.2" y="252" text-anchor="end" font-size="12.5" fill="var(--ink)" transform="rotate(-35 187.2 252)">Aug 17</text>
+            <text x="219" y="252" text-anchor="end" font-size="12.5" fill="var(--ink)" transform="rotate(-35 219 252)">Aug 24</text>
+            <text x="250.8" y="252" text-anchor="end" font-size="12.5" fill="var(--ink)" transform="rotate(-35 250.8 252)">Aug 31</text>
+            <text x="282.6" y="252" text-anchor="end" font-size="12.5" fill="var(--ink)" transform="rotate(-35 282.6 252)">Sep 7</text>
+            <text x="314.4" y="252" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--ink)" transform="rotate(-35 314.4 252)">Sep 14</text>
+            <text x="346.2" y="252" text-anchor="end" font-size="12.5" fill="var(--ink)" transform="rotate(-35 346.2 252)">Sep 21</text>
+            <text x="378" y="252" text-anchor="end" font-size="12.5" fill="var(--ink)" transform="rotate(-35 378 252)">Sep 28</text>
+            <text x="409.8" y="252" text-anchor="end" font-size="12.5" fill="var(--ink)" transform="rotate(-35 409.8 252)">Oct 5</text>
+            <text x="441.6" y="252" text-anchor="end" font-size="12.5" fill="var(--ink)" transform="rotate(-35 441.6 252)">Oct 12</text>
+            <text x="473.4" y="252" text-anchor="end" font-size="12.5" fill="var(--ink)" transform="rotate(-35 473.4 252)">Oct 19</text>
+            <text x="505.2" y="252" text-anchor="end" font-size="12.5" fill="var(--ink)" transform="rotate(-35 505.2 252)">Oct 26</text>
+            <text x="537" y="252" text-anchor="end" font-size="12.5" fill="var(--ink)" transform="rotate(-35 537 252)">Nov 2</text>
+            <text x="568.8" y="252" text-anchor="end" font-size="12.5" fill="var(--ink)" transform="rotate(-35 568.8 252)">Nov 9</text>
+            <text x="600.6" y="252" text-anchor="end" font-size="12.5" fill="var(--ink)" transform="rotate(-35 600.6 252)">Nov 16</text>
+            <text x="632.4" y="252" text-anchor="end" font-size="12.5" fill="var(--ink)" transform="rotate(-35 632.4 252)">Nov 23</text>
+            <text x="664.2" y="252" text-anchor="end" font-size="12.5" fill="var(--ink)" transform="rotate(-35 664.2 252)">Nov 30</text>
+            <text x="696" y="252" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--ink)" transform="rotate(-35 696 252)">Dec 7</text>
+          </svg>
+        </div>
+
+        <p style="margin:10px 0 0;">The big spike in mid-September was one exceptional week — 290 items sold, many at low prices. A typical week is closer to $40–$80. This week&rsquo;s $29.00 — a very slow week with just 4 items sold — came in below that typical range. In total, the chart now covers 763 items sold for $1,836.72.</p>
+        <p class="stat-note" style="margin-top:8px;">The first week (Jul 20) is partial — the first sale was July 22.</p>
+      </section>
+
+      <!-- Trend & 2027 forecast -->
+      <section class="card" aria-labelledby="trend-h">
+        <h2 id="trend-h">Trend &amp; 2027 forecast</h2>
+        <p class="section-sub">Your net earnings each month — after the store&rsquo;s share, rent, and fees</p>
+
+        <div class="trend-wrap">
+          <svg width="100%" height="280" viewBox="0 0 720 280" role="img" aria-label="Bar chart of monthly net earnings: July 33 dollars and 99 cents, August 122 dollars and 5 cents, September 481 dollars and 12 cents, October 152 dollars and 37 cents, November 388 dollars and 39 cents final, December so far 51 dollars and 45 cents" style="display:block; max-width:100%; height:auto;">
+            <!-- baseline -->
+            <line x1="45" y1="220" x2="705" y2="220" stroke="var(--line)" stroke-width="2"></line>
+            <!-- Jul: 33.99 / 481.12 = 7.1% of 180px = ~13px -->
+            <rect x="55" y="207" width="80" height="13" rx="4" fill="var(--mtn-sky)"></rect>
+            <text x="95" y="192" text-anchor="middle" font-weight="700" font-size="17" fill="var(--ink)">$33.99</text>
+            <text x="95" y="242" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">Jul</text>
+            <text x="95" y="262" text-anchor="middle" font-size="13" fill="var(--ink-soft)">partial *</text>
+            <!-- Aug: 122.05 / 481.12 = 25.4% = ~46px -->
+            <rect x="160" y="174" width="80" height="46" rx="4" fill="var(--mtn-dusty)"></rect>
+            <text x="200" y="159" text-anchor="middle" font-weight="700" font-size="17" fill="var(--ink)">$122.05</text>
+            <text x="200" y="242" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">Aug</text>
+            <text x="200" y="262" text-anchor="middle" font-size="13" fill="var(--ink-soft)">88 sales</text>
+            <!-- Sep: 481.12 = 180px -->
+            <rect x="265" y="40" width="80" height="180" rx="4" fill="var(--mtn-dark)"></rect>
+            <text x="305" y="25" text-anchor="middle" font-weight="700" font-size="17" fill="var(--ink)">$481.12</text>
+            <text x="305" y="242" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">Sep</text>
+            <text x="305" y="262" text-anchor="middle" font-size="13" fill="var(--ink-soft)">392 sales</text>
+            <!-- Oct: 152.37 / 481.12 = 31.7% = ~57px -->
+            <rect x="370" y="163" width="80" height="57" rx="4" fill="var(--mtn-slate)"></rect>
+            <text x="410" y="148" text-anchor="middle" font-weight="700" font-size="17" fill="var(--ink)">$152.37</text>
+            <text x="410" y="242" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">Oct</text>
+            <text x="410" y="262" text-anchor="middle" font-size="13" fill="var(--ink-soft)">60 sales</text>
+            <!-- Nov final: 388.39 / 481.12 = 80.7% = ~145px -->
+            <rect x="475" y="75" width="80" height="145" rx="4" fill="var(--mtn-dusty)"></rect>
+            <text x="515" y="60" text-anchor="middle" font-weight="700" font-size="17" fill="var(--ink)">$388.39</text>
+            <text x="515" y="242" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">Nov</text>
+            <text x="515" y="262" text-anchor="middle" font-size="13" fill="var(--ink-soft)">178 sales</text>
+            <!-- Dec so far: 51.45 / 481.12 = 10.7% = ~19px -->
+            <rect x="580" y="201" width="80" height="19" rx="4" fill="var(--mtn-sky)"></rect>
+            <text x="620" y="186" text-anchor="middle" font-weight="700" font-size="17" fill="var(--ink)">$51.45</text>
+            <text x="620" y="242" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">Dec</text>
+            <text x="620" y="262" text-anchor="middle" font-size="13" fill="var(--ink-soft)">so far · 14 sales</text>
+          </svg>
+          <p class="stat-note" style="margin-top:6px;">* July was a partial month — started Jul 16, first sale Jul 22 (31 sales, avg. price $3.00). August avg. price was $2.72. September avg. price was $1.63. October avg. price was $4.55. November: 178 sales, avg. price $3.01. December so far: 14 sales, avg. price $4.08.</p>
+          <p class="stat-note" style="margin-top:8px;">November is final: 178 sales and $535.43 sold, with its $93.50 rent and fee charged on Nov 30 — its $388.39 balance was paid out on Dec 1. It&rsquo;s your second-best month, behind only September. December&rsquo;s bar covers Dec 1–13, and its $93.50 rent and access fee has <strong>not posted yet</strong> (it posts at month-end, so December&rsquo;s net will drop by that amount).</p>
+          <p class="stat-note" style="margin-top:8px;">July is now fully explained: the +$90.50 first-month rent credit and the −$46.71 prorated July rent are both confirmed in the portal, dated July 1, 2026. Together they are the +$43.79 adjustment included in July&rsquo;s true net of $33.99 above and in your balance.</p>
+        </div>
+
+        <table class="ledger" style="margin-top:18px;">
+          <tr><td>July 2026 — partial (31 sales · sold $93.00 · avg. $3.00)</td><td>$33.99 net</td></tr>
+          <tr><td>August 2026 — 88 sales · sold $239.50 · avg. $2.72</td><td>$122.05 net</td></tr>
+          <tr><td>September 2026 — 392 sales · sold $638.45 · avg. $1.63</td><td>$481.12 net</td></tr>
+          <tr><td>October 2026 — 60 sales · sold $273.19 · avg. $4.55 · fees charged Oct 31</td><td>$152.37 net</td></tr>
+          <tr><td>November 2026 — 178 sales · sold $535.43 · avg. $3.01 · fees charged Nov 30</td><td>$388.39 net</td></tr>
+          <tr><td>December 2026 so far — 14 sales · sold $57.15 · avg. $4.08 · fees not yet charged</td><td>$51.45 net</td></tr>
+        </table>
+
+        <div class="trend-note">
+          <p><strong>About the growth:</strong> Net grew <strong>+259%</strong> from July to August and <strong>+294%</strong> from August to September — but that is <strong>not</strong> a usable growth trend. July was only a half month, and September was an unusual spike of 392 mostly low-price items ($1.63 average, vs. $4.55 in October). October came back down <strong>68.3%</strong> from September, to $152.37 — a more typical month. November then bounced back up <strong>154.9%</strong> from October, to $388.39 — helped by a big $229.53 week and a $146.40 Black Friday week — making it your second-best month after September.</p>
+          <p>With only about five months of history, a compound-growth forecast would be meaningless. That&rsquo;s why the 2027 forecast below is a <strong>range based on run rates</strong>, not a single growth line.</p>
+        </div>
+
+        <h3 style="font-size: 1.15rem; margin: 22px 0 4px;">Your monthly run rate</h3>
+        <table class="ledger">
+          <tr><td>Average month (July–November)</td><td>$235.58 / month</td></tr>
+          <tr><td>Average of full months (August–November)</td><td>$285.98 / month</td></tr>
+          <tr><td>Highest month (September)</td><td>$481.12 / month</td></tr>
+          <tr><td>Latest full month (November)</td><td>$388.39 / month</td></tr>
+          <tr><td>December so far (Dec 1–13)</td><td>$51.45</td></tr>
+        </table>
+
+        <div style="margin-top:22px;">
+          <span class="estimate-label">Estimate — based on only about five months of history (starting mid-July 2026); will get more accurate every month</span>
+          <h3 style="font-size: 1.25rem; margin: 4px 0 6px;">What 2027 could look like</h3>
+          <p class="section-sub" style="margin-bottom:0;">If sales continue at a steady monthly pace from December 2026 through December 2027 — no extra growth assumed</p>
+        </div>
+
+        <div class="forecast-grid">
+          <div class="forecast-box">
+            <div class="fb-label">At the recent average pace</div>
+            <div class="fb-big">~$4,497</div>
+            <p class="fb-sub">Total profit by the end of 2027 if each month averages about $286, like the full months of August–November did.</p>
+          </div>
+          <div class="forecast-box">
+            <div class="fb-label">At September&rsquo;s rate</div>
+            <div class="fb-big">~$7,034</div>
+            <p class="fb-sub">Total profit by the end of 2027 if each month matches September&rsquo;s exceptional $481 pace.</p>
+          </div>
+        </div>
+
+        <div class="forecast-total">
+          <p style="margin:0;">So your total profit by the end of 2027 lands somewhere around <strong>$4,497 to $7,034</strong> — that includes the <strong>$779.37 profit you&rsquo;ve already made</strong>.</p>
+          <p style="margin:8px 0 0; font-size:0.98rem; color: var(--ink-soft);">These figures are portal net — rent and fees are already taken out each month. The one-time $450 setup cost is not subtracted again.</p>
+        </div>
+      </section>
+
+      <!-- What if prices were higher? -->
+      <section class="card" aria-labelledby="whatif-h">
+        <h2 id="whatif-h">What if prices had been a little higher?</h2>
+        <p class="section-sub">Looking back at the 763 items you&rsquo;ve already sold — what if each one had sold for a bit more?</p>
+        <p style="margin:0 0 6px;">You keep <strong>90%</strong> of any price increase (the store keeps 10%). So a higher price tag would have meant more in your pocket on every sale.</p>
+
+        <div class="whatif-grid">
+          <div class="whatif-box">
+            <div class="wb-label">What actually happened</div>
+            <div class="wb-big">$779.37</div>
+            <p class="wb-sub">Your profit so far at the prices you charged.</p>
+          </div>
+          <div class="whatif-box highlight">
+            <div class="wb-label">If every item was +$0.50</div>
+            <div class="wb-big">$1,122.72</div>
+            <p class="wb-sub">+$343.35 extra to you — profit would have been $1,122.72 instead of $779.37.</p>
+          </div>
+          <div class="whatif-box highlight">
+            <div class="wb-label">If every item was +$1.00</div>
+            <div class="wb-big">$1,466.07</div>
+            <p class="wb-sub">+$686.70 extra to you — profit would have been $1,466.07 instead of $779.37.</p>
+          </div>
+        </div>
+
+        <div class="whatif-framing">
+          <p><strong>Easy way to think about it:</strong> Every $0.50 on the price tag = <strong>$45 more for you per 100 items sold</strong>.</p>
+        </div>
+
+        <p class="stat-note" style="margin-top:14px;">This assumes the same number of items would still have sold at the higher price. In real life, higher prices can sometimes mean fewer sales — so treat this as a &ldquo;what if,&rdquo; not a promise.</p>
+      </section>
+
+      <footer>
+        <span>Split on every sale: <strong>90% to you · 10% to the store</strong></span>
+        <span>Source: Alyssa&rsquo;s Consignor Access portal · Data as of Dec 13, 2026 — updates Sunday evenings</span>
+      </footer>
+
+      <p class="tagline">Quality blanks. Endless possibilities.</p>
+      <svg class="foot-mountains" viewBox="0 0 880 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0,30 L90,12 L180,28 L280,8 L380,26 L480,12 L580,30 L690,10 L790,26 L880,16 L880,64 L0,64 Z" fill="var(--mtn-sky)" opacity="0.65"></path>
+        <path d="M0,42 L110,24 L230,42 L350,22 L480,44 L600,26 L720,44 L880,30 L880,64 L0,64 Z" fill="var(--mtn-dusty)" opacity="0.8"></path>
+        <path d="M0,54 L160,38 L330,56 L520,40 L700,56 L880,44 L880,64 L0,64 Z" fill="var(--mtn-dark)"></path>
+      </svg>
+
+    </div>
+  </body>
+</html>

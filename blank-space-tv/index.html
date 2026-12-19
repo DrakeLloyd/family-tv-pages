@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Blank Space Apparel TV</title>
+    <script id="hatch-space-target">
+    (() => {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const root = document.documentElement;
+      const target = params.get("hatch_target");
+      if (target === "tv" || target === "charm") root.dataset.hatchTarget = target;
+      const widget = params.get("hatch_view") === "widget";
+      root.dataset.hatchView = widget ? "widget" : "app";
+      if (widget) {
+        root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+        root.dataset.hatchInstance = params.get("hatch_instance") || "";
+        const sizes = ["small", "medium", "large", "watch", "watch_round"];
+        root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+        const style = document.createElement("style");
+        style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+        document.head.prepend(style);
+      }
+    })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#faf8f4; --surface:#ffffff; --surface-2:#f1ede3;
+        --ink:#22364f; --ink-soft:#46586c; --line:#ddd5c6;
+        --sun:#f05a08; --tan:#c9a989; --tan-soft:#f4ecdc;
+        --mtn-tan:#c9a989; --mtn-sky:#a9c7d6; --mtn-dusty:#7ba5bc;
+        --mtn-slate:#61798c; --mtn-dark:#476173;
+        --shadow:0 1px 3px rgba(34,54,79,.08),0 6px 18px rgba(34,54,79,.05);
+      }
+      *{box-sizing:border-box}
+      html,body{margin:0;padding:0}
+      body{
+        background:var(--bg); color:var(--ink);
+        font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+        -webkit-text-size-adjust:100%;
+      }
+
+      /* One screen, no scrolling, inside a 5% TV overscan margin.
+         Type scales with viewport height so it fills 960x540 and 1920x1080 alike. */
+      .screen{
+        height:100dvh; overflow:hidden;
+        padding:3.6vh 5vw;
+        display:flex; flex-direction:column; gap:1.9vh;
+      }
+
+      header{display:flex;align-items:flex-end;justify-content:space-between;gap:4vw;flex:0 0 auto}
+      h1{margin:0;font-weight:400;line-height:.95;display:flex;align-items:baseline;gap:.35em;flex-wrap:wrap}
+      .script{font-family:"Yellowtail","Segoe Script",cursive;font-size:clamp(32px,7.5vh,64px);color:var(--ink)}
+      .caps{font-size:clamp(12px,2.7vh,23px);font-weight:700;letter-spacing:.34em;text-transform:uppercase}
+      .tagline{margin:.5vh 0 0;color:var(--ink-soft);font-size:clamp(11px,2.2vh,18px);font-weight:600;letter-spacing:.04em}
+      .head-meta{text-align:right;color:var(--ink-soft);line-height:1.35;flex:0 0 auto}
+      .head-meta strong{color:var(--ink);display:block;font-size:clamp(13px,2.7vh,22px)}
+      .head-meta span{font-size:clamp(11px,2.1vh,17px)}
+
+      .grid{
+        flex:1 1 auto; min-height:0;
+        display:grid; gap:1.8vh 1.3vw;
+        grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr) minmax(0,1.1fr);
+        grid-template-rows:1fr 1fr;
+      }
+      .card{
+        background:var(--surface);border:1px solid var(--line);border-radius:16px;
+        box-shadow:var(--shadow);padding:1.9vh 1.4vw;overflow:hidden;
+        display:flex;flex-direction:column;justify-content:center;min-height:0;min-width:0;
+      }
+      .label{font-weight:700;font-size:clamp(10px,2.1vh,17px);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft)}
+      .big{font-weight:800;line-height:1.02;margin:.7vh 0;font-variant-numeric:tabular-nums}
+      .note{margin:0;color:var(--ink-soft);font-size:clamp(11px,2.3vh,19px);line-height:1.32}
+      .note strong{color:var(--ink)}
+      .stat .big{font-size:clamp(26px,min(6.4vh,3.55vw),56px);white-space:nowrap}
+      .big .unit{font-size:.48em;font-weight:700}
+
+      /* Profit hero: number, progress toward $1,000, sunrise mountains */
+      .profit{grid-row:1 / span 2;padding-bottom:0;justify-content:flex-start}
+      .profit .big{font-size:clamp(40px,min(10.5vh,5.1vw),96px);color:var(--sun);white-space:nowrap;margin-top:1.2vh}
+      .progress{margin-top:2.6vh}
+      .track{position:relative;height:1.7vh;min-height:9px;border-radius:999px;background:var(--surface-2)}
+      .fill{position:absolute;inset:0 auto 0 0;width:77.9%;border-radius:999px;background:var(--sun)}
+      .fill::after{content:"";position:absolute;right:-1.1vh;top:50%;transform:translateY(-50%);
+        width:3vh;height:3vh;min-width:16px;min-height:16px;border-radius:50%;
+        background:var(--sun);border:.45vh solid #fff;box-shadow:0 1px 5px rgba(34,54,79,.25)}
+      .track-labels{display:flex;justify-content:space-between;margin-top:1.1vh;
+        color:var(--ink-soft);font-size:clamp(11px,2.2vh,18px);font-weight:600;font-variant-numeric:tabular-nums}
+      .profit .note{margin-top:1.6vh}
+      .profit .mountains{margin:auto -1.4vw 0;height:16vh}
+      .profit:focus{outline:4px solid var(--sun);outline-offset:-4px}
+
+      /* November: sold vs net bar */
+      .badge{align-self:flex-start;background:var(--tan-soft);color:var(--ink);
+        border-radius:999px;padding:.5vh .9vw;font-weight:700;
+        font-size:clamp(11px,2.2vh,18px);margin-bottom:.8vh}
+      .bar{margin-top:1.3vh}
+      .bar-track{position:relative;height:2.6vh;min-height:13px;border-radius:8px;background:var(--mtn-sky)}
+      .bar-net{position:absolute;inset:0 auto 0 0;width:72.5%;border-radius:8px;background:var(--ink)}
+      .bar-labels{display:flex;justify-content:space-between;gap:1vw;margin-top:.9vh;
+        font-size:clamp(11px,2.2vh,18px);color:var(--ink-soft);font-variant-numeric:tabular-nums}
+      .bar-labels strong{color:var(--ink)}
+
+      /* Since July: tee row */
+      .tees{display:flex;gap:.55vw;margin-top:1.9vh}
+      .tees svg{flex:1 1 0;height:5.2vh;min-height:26px}
+
+      /* Sales per month: line graph, December dashed (partial month) */
+      .chart{justify-content:center}
+      .chart-head{display:flex;align-items:baseline;justify-content:space-between;gap:1vw}
+      .chart-head span{color:var(--ink-soft);font-weight:600;font-size:clamp(10px,2vh,16px);white-space:nowrap}
+      .chart svg{width:100%;height:19vh;min-height:88px;margin-top:.6vh}
+      .chart text{font-family:inherit}
+      .chart .note{font-size:clamp(10px,2vh,16px);margin-top:.4vh}
+
+      /* Inventory: donut + legend, one cell of the 2x2 on the right */
+      .inventory{flex-direction:row;align-items:center;justify-content:center;gap:1.2vw;padding:1.6vh 1.2vw}
+      .donut{flex:0 0 auto;height:17.5vh;min-height:86px;aspect-ratio:1}
+      .donut text{font-family:inherit;fill:var(--ink)}
+      .inv-copy{min-width:0}
+      .inv-copy .big{font-size:clamp(20px,4.4vh,38px);line-height:1.05}
+      .inventory .note{font-size:clamp(11px,2.1vh,17px)}
+      .legend{display:flex;flex-wrap:wrap;gap:.6vh 1vw;margin-top:1vh;
+        font-size:clamp(11px,2.3vh,18px);color:var(--ink-soft);font-variant-numeric:tabular-nums}
+      .legend span{display:inline-flex;align-items:center;gap:.5vw}
+      .swatch{width:1.9vh;height:1.9vh;min-width:11px;min-height:11px;border-radius:4px;flex:0 0 auto}
+      .legend strong{color:var(--ink)}
+
+      /* December so far strip: one dot per sale */
+      .strip{
+        flex:0 0 auto;display:flex;align-items:center;gap:2vw;
+        background:var(--tan-soft);border:1px solid var(--line);border-radius:12px;
+        padding:1.5vh 1.7vw;font-size:clamp(13px,2.8vh,23px);line-height:1.3;
+      }
+      .strip p{margin:0}
+      .strip strong{font-variant-numeric:tabular-nums}
+      .dots{display:flex;gap:.6vw;flex:0 0 auto;margin-left:auto}
+      .dots i{width:1.9vh;height:1.9vh;min-width:10px;min-height:10px;border-radius:50%;background:var(--sun)}
+      .dots i:nth-child(even){background:var(--mtn-dusty)}
+
+      .mountains{display:block;width:100%;flex:0 0 auto}
+      .foot{height:4.2vh}
+
+      /* Portrait phones: stack and let it scroll rather than squeeze */
+      @media (max-aspect-ratio: 1/1), (max-width:640px){
+        .screen{height:auto;min-height:100dvh;overflow:visible;padding:20px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+        header{flex-direction:column;align-items:flex-start;gap:6px}
+        .head-meta{text-align:left}
+        .grid{grid-template-columns:1fr;grid-template-rows:none}
+        .profit{grid-row:auto}
+        .profit .big{font-size:58px}
+        .profit .mountains{height:74px;margin-left:-16px;margin-right:-16px}
+        .stat .big{font-size:40px}
+        .inventory{grid-column:auto;flex-direction:column;align-items:flex-start;gap:14px}
+        .donut{height:150px}
+        .strip{flex-wrap:wrap}
+        .dots{margin-left:0}
+        .foot{height:36px}
+      }
+      @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+    </style>
+  </head>
+  <body>
+    <main class="screen">
+      <header>
+        <div><h1><span class="script">Blank Space</span><span class="caps">Apparel</span></h1><p class="tagline">Quality blanks. Endless possibilities.</p></div>
+        <p class="head-meta">
+          <strong>Data as of December 13, 2026</strong>
+          <span>Updates Sunday evenings</span>
+        </p>
+      </header>
+
+      <div class="grid">
+        <section class="card profit" id="profitCard" tabindex="0" aria-label="Profit: $779.37, over three-quarters of the way to $1,000">
+          <div class="label">Profit</div>
+          <div class="big">$779.37</div>
+          <div class="progress" aria-hidden="true">
+            <div class="track"><div class="fill"></div></div>
+            <div class="track-labels"><span>$0</span><span>$1,000</span></div>
+          </div>
+          <p class="note">Over three-quarters of the way to <strong>$1,000</strong>.</p>
+          <svg class="mountains" viewBox="0 0 600 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+            <path d="M0,66 L90,34 L180,60 L270,26 L360,58 L450,38 L540,62 L600,44 L600,120 L0,120 Z" fill="var(--mtn-tan)"></path>
+            <circle cx="425" cy="42" r="19" fill="var(--sun)"></circle>
+            <path d="M0,84 L110,56 L220,80 L330,50 L440,82 L540,60 L600,76 L600,120 L0,120 Z" fill="var(--mtn-sky)"></path>
+            <path d="M0,100 L140,78 L280,98 L420,76 L600,96 L600,120 L0,120 Z" fill="var(--mtn-dusty)"></path>
+            <path d="M0,112 L180,98 L360,112 L600,100 L600,120 L0,120 Z" fill="var(--mtn-dark)"></path>
+          </svg>
+        </section>
+
+        <section class="card stat" aria-label="November final: $388.39 net from $535.43 sold, 178 sales, second-best month yet">
+          <div class="badge">2nd-best month yet</div>
+          <div class="label">November &mdash; final</div>
+          <div class="big">$388.39</div>
+          <div class="bar" aria-hidden="true">
+            <div class="bar-track"><div class="bar-net"></div></div>
+            <div class="bar-labels"><span><strong>$388.39</strong> net</span><span>$535.43 sold</span></div>
+          </div>
+          <p class="note" style="margin-top:1.4vh"><strong>178 sales</strong> in the month.</p>
+        </section>
+
+        <section class="card stat" aria-label="Since July 2026: 763 items sold, $1,836.72 in total sales">
+          <div class="label">Since July 2026</div>
+          <div class="big">763 <span class="unit">items</span></div>
+          <p class="note"><strong>$1,836.72</strong> in total sales since she started.</p>
+          <div class="tees" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M17 7 L6 15 L12 23 L16 20 L16 41 L32 41 L32 20 L36 23 L42 15 L31 7 C29 12 19 12 17 7 Z" fill="var(--mtn-dusty)"/></svg>
+            <svg viewBox="0 0 48 48"><path d="M17 7 L6 15 L12 23 L16 20 L16 41 L32 41 L32 20 L36 23 L42 15 L31 7 C29 12 19 12 17 7 Z" fill="var(--tan)"/></svg>
+            <svg viewBox="0 0 48 48"><path d="M17 7 L6 15 L12 23 L16 20 L16 41 L32 41 L32 20 L36 23 L42 15 L31 7 C29 12 19 12 17 7 Z" fill="var(--sun)"/></svg>
+            <svg viewBox="0 0 48 48"><path d="M17 7 L6 15 L12 23 L16 20 L16 41 L32 41 L32 20 L36 23 L42 15 L31 7 C29 12 19 12 17 7 Z" fill="var(--mtn-slate)"/></svg>
+            <svg viewBox="0 0 48 48"><path d="M17 7 L6 15 L12 23 L16 20 L16 41 L32 41 L32 20 L36 23 L42 15 L31 7 C29 12 19 12 17 7 Z" fill="var(--mtn-sky)"/></svg>
+            <svg viewBox="0 0 48 48"><path d="M17 7 L6 15 L12 23 L16 20 L16 41 L32 41 L32 20 L36 23 L42 15 L31 7 C29 12 19 12 17 7 Z" fill="var(--tan)"/></svg>
+            <svg viewBox="0 0 48 48"><path d="M17 7 L6 15 L12 23 L16 20 L16 41 L32 41 L32 20 L36 23 L42 15 L31 7 C29 12 19 12 17 7 Z" fill="var(--mtn-dusty)"/></svg>
+          </div>
+        </section>
+
+        <section class="card chart" aria-label="Sales per month, dollars sold: July $93.00, August $239.50, September $638.45, October $273.19, November $535.43, December so far $57.15">
+          <div class="chart-head"><div class="label">Sales per month</div><span>$ sold</span></div>
+          <svg viewBox="0 0 320 146" aria-hidden="true" focusable="false">
+            <line x1="18" y1="73" x2="302" y2="73" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 5"></line>
+            <path d="M30,104.9 L82,84.2 L134,28 L186,79.5 L238,42.5 L290,109.9 L290,118 L30,118 Z" fill="var(--mtn-sky)" opacity=".45"></path>
+            <line x1="18" y1="118" x2="302" y2="118" stroke="var(--line)" stroke-width="2"></line>
+            <polyline points="30,104.9 82,84.2 134,28 186,79.5 238,42.5" fill="none" stroke="var(--sun)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></polyline>
+            <line x1="238" y1="42.5" x2="290" y2="109.9" stroke="var(--sun)" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round"></line>
+            <g fill="#fff" stroke="var(--sun)" stroke-width="3.5">
+              <circle cx="30" cy="104.9" r="5"></circle>
+              <circle cx="82" cy="84.2" r="5"></circle>
+              <circle cx="134" cy="28" r="6"></circle>
+              <circle cx="186" cy="79.5" r="5"></circle>
+              <circle cx="238" cy="42.5" r="6"></circle>
+              <circle cx="290" cy="109.9" r="5"></circle>
+            </g>
+            <g font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle" style="font-variant-numeric:tabular-nums">
+              <text x="30" y="93">$93</text>
+              <text x="82" y="72">$240</text>
+              <text x="134" y="16" fill="var(--sun)">$638</text>
+              <text x="186" y="67">$273</text>
+              <text x="238" y="30">$535</text>
+              <text x="290" y="98" text-anchor="end">$57</text>
+            </g>
+            <g font-size="14.5" font-weight="600" fill="var(--ink-soft)" text-anchor="middle">
+              <text x="30" y="139">Jul</text>
+              <text x="82" y="139">Aug</text>
+              <text x="134" y="139">Sep</text>
+              <text x="186" y="139">Oct</text>
+              <text x="238" y="139">Nov</text>
+              <text x="290" y="139">Dec*</text>
+            </g>
+          </svg>
+          <p class="note">* December so far &mdash; September was the biggest month yet.</p>
+        </section>
+
+        <section class="card inventory" aria-label="Inventory: 152 active listings and 139 sold out, 291 listings in total — about half of everything listed has sold">
+          <svg class="donut" viewBox="0 0 140 140" aria-hidden="true" focusable="false">
+            <circle cx="70" cy="70" r="52" fill="none" stroke="var(--mtn-sky)" stroke-width="22"></circle>
+            <circle cx="70" cy="70" r="52" fill="none" stroke="var(--sun)" stroke-width="22"
+              stroke-dasharray="170.7 326.7" transform="rotate(-90 70 70)"></circle>
+            <text x="70" y="68" text-anchor="middle" font-size="27" font-weight="800">291</text>
+            <text x="70" y="88" text-anchor="middle" font-size="12.5">listings</text>
+          </svg>
+          <div class="inv-copy">
+            <div class="label">Inventory</div>
+            <div class="big">About half has sold</div>
+            <p class="note">Sold out and active are nearly even.</p>
+            <div class="legend">
+              <span><i class="swatch" style="background:var(--sun)"></i><strong>152</strong> active</span>
+              <span><i class="swatch" style="background:var(--mtn-sky)"></i><strong>139</strong> sold out</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="strip">
+        <p><strong>December so far</strong> (Dec 1&ndash;13): <strong>14 sales</strong> &middot; $57.15 sold.</p>
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <svg class="mountains foot" viewBox="0 0 1200 42" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <path d="M0,24 L110,10 L210,22 L320,7 L430,21 L540,12 L650,23 L760,8 L870,22 L980,11 L1090,23 L1200,14 L1200,42 L0,42 Z" fill="var(--mtn-tan)"></path>
+        <circle cx="985" cy="17" r="10" fill="var(--sun)"></circle>
+        <path d="M0,29 L130,18 L250,28 L380,16 L510,29 L640,19 L770,30 L900,18 L1030,29 L1200,21 L1200,42 L0,42 Z" fill="var(--mtn-sky)"></path>
+        <path d="M0,34 L150,25 L300,33 L450,24 L600,34 L750,26 L900,35 L1050,27 L1200,33 L1200,42 L0,42 Z" fill="var(--mtn-dusty)"></path>
+        <path d="M0,38 L200,32 L420,38 L640,32 L860,38 L1200,33 L1200,42 L0,42 Z" fill="var(--mtn-dark)"></path>
+      </svg>
+    </main>
+    <script>
+      if(document.documentElement.dataset.hatchTarget==="tv")document.getElementById("profitCard").focus();
+    </script>
+  </body>
+</html>
