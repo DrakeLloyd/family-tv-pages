@@ -27,15 +27,15 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Source+Sans+3:wght@500;600;700;800&display=swap" rel="stylesheet" />
     <style>
       :root{
         --bg:#faf8f4; --surface:#ffffff; --surface-2:#f1ede3;
-        --ink:#22364f; --ink-soft:#31465c; --line:#d0c3a9;
+        --ink:#22364f; --ink-soft:#31465c; --line:#d9cdb4;
         --sun:#f05a08; --tan:#c9a989; --tan-soft:#f4ecdc;
         --mtn-tan:#c9a989; --mtn-sky:#a9c7d6; --mtn-dusty:#7ba5bc;
         --mtn-slate:#61798c; --mtn-dark:#476173;
-        --shadow:0 1px 3px rgba(34,54,79,.10),0 6px 18px rgba(34,54,79,.07);
+        --shadow:0 1px 3px rgba(34,54,79,.08),0 6px 16px rgba(34,54,79,.06);
       }
       *{box-sizing:border-box}
       html,body{margin:0;padding:0}
@@ -50,36 +50,36 @@
          sized to read from a couch 8-15 feet away. */
       .screen{
         height:100dvh; overflow:hidden;
-        padding:5.55vh 5.1vw 5.05vh;
-        display:flex; flex-direction:column; gap:.8vh;
+        padding:5.15vh 5.1vw 5.05vh;
+        display:flex; flex-direction:column; gap:.45vh;
       }
 
       header{display:flex;align-items:flex-end;justify-content:space-between;gap:4vw;flex:0 0 auto}
-      h1{margin:0;font-weight:400;line-height:.95;display:flex;align-items:baseline;gap:.35em;flex-wrap:wrap}
+      h1{margin:0;font-weight:400;line-height:1.02;display:flex;align-items:baseline;gap:.35em;flex-wrap:wrap}
       .script{font-family:"Yellowtail","Segoe Script",cursive;font-size:clamp(36px,7.9vh,72px);color:var(--ink)}
       .caps{font-size:clamp(14px,3.3vh,28px);font-weight:700;letter-spacing:.27em;text-transform:uppercase}
-      .tagline{margin:.35vh 0 0;color:var(--ink-soft);font-size:clamp(15px,2.95vh,32px);font-weight:700;letter-spacing:.03em}
+      .tagline{margin:.1vh 0 0;color:var(--ink-soft);font-size:clamp(15px,2.95vh,32px);font-weight:600;letter-spacing:.03em}
       .head-meta{text-align:right;color:var(--ink-soft);line-height:1.25;flex:0 0 auto;font-weight:700;margin:0}
-      .head-meta strong{color:var(--ink);display:block;font-size:clamp(18px,3.6vh,39px);font-weight:800}
-      .head-meta span{display:block;font-size:clamp(15px,2.95vh,32px)}
+      .head-meta strong{color:var(--ink);display:block;font-size:clamp(17px,3.3vh,36px);font-weight:700}
+      .head-meta span{display:block;font-size:clamp(15px,2.8vh,31px);font-weight:600}
 
       .grid{
         flex:1 1 auto; min-height:0;
-        display:grid; gap:.95vh 1vw;
+        display:grid; gap:.8vh 1vw;
         grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr) minmax(0,1.1fr);
         grid-template-rows:1fr 1fr;
       }
       .card{
-        background:var(--surface);border:1.5px solid var(--line);border-radius:18px;
-        box-shadow:var(--shadow);padding:1.35vh 1.35vw;overflow:hidden;
+        background:var(--surface);border:1.25px solid var(--line);border-radius:18px;
+        box-shadow:var(--shadow);padding:1.1vh 1.4vw;overflow:hidden;
         display:flex;flex-direction:column;justify-content:center;min-height:0;min-width:0;
       }
-      .label{font-weight:800;font-size:clamp(15px,3.05vh,33px);letter-spacing:.055em;text-transform:uppercase;color:var(--ink);line-height:1.1}
+      .label{font-weight:700;font-size:clamp(15px,3.05vh,33px);letter-spacing:.055em;text-transform:uppercase;color:var(--ink);line-height:1.1}
       .big{font-weight:800;line-height:1;margin:.45vh 0;font-variant-numeric:tabular-nums}
-      .note{margin:0;color:var(--ink-soft);font-size:clamp(16px,3.15vh,34px);font-weight:700;line-height:1.22}
-      .note strong{color:var(--ink)}
+      .note{margin:0;color:var(--ink-soft);font-size:clamp(16px,3.15vh,34px);font-weight:600;line-height:1.22}
+      .note strong{color:var(--ink);font-weight:700}
       .stat .big{font-size:clamp(34px,min(8.4vh,4.7vw),92px);white-space:nowrap}
-      .big .unit{font-size:.5em;font-weight:700}
+      .big .unit{font-size:.5em;font-weight:600}
 
       /* Profit hero: number, progress toward the goal, milestone, sunrise mountains.
          Content is spread over the full card height. */
@@ -91,69 +91,71 @@
         width:4.2vh;height:4.2vh;min-width:20px;min-height:20px;border-radius:50%;
         background:var(--sun);border:.55vh solid #fff;box-shadow:0 1px 5px rgba(34,54,79,.28)}
       .track-labels{display:flex;justify-content:space-between;margin-top:.9vh;
-        color:var(--ink);font-size:clamp(17px,3.35vh,37px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
-      .pct{margin:0;font-size:clamp(30px,6.1vh,66px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
-      .pct strong{color:var(--sun)}
-      .remaining{margin:.7vh 0 0;font-size:clamp(19px,4vh,44px);font-weight:700;color:var(--ink-soft);line-height:1.15;font-variant-numeric:tabular-nums}
-      .remaining strong{color:var(--ink);font-weight:800}
-      .profit .mountains{margin:0 -1.35vw;width:calc(100% + 2.7vw);height:13vh}
+        color:var(--ink);font-size:clamp(17px,3.35vh,37px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+      .pct{margin:0;font-size:clamp(30px,6.1vh,66px);font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+      .pct strong{color:var(--sun);font-weight:800}
+      .remaining{margin:.7vh 0 0;font-size:clamp(19px,4vh,44px);font-weight:600;color:var(--ink-soft);line-height:1.15;font-variant-numeric:tabular-nums}
+      .remaining strong{color:var(--ink);font-weight:700}
+      .profit .mountains{margin:0 -1.4vw;width:calc(100% + 2.8vw);height:11.8vh}
       .profit:focus{outline:4px solid var(--sun);outline-offset:-4px}
 
       /* Monthly performance: sold vs net bar */
       .badge{align-self:flex-start;background:var(--tan-soft);color:var(--ink);
-        border-radius:999px;padding:.55vh 1vw;font-weight:800;line-height:1.15;
-        font-size:clamp(16px,3.15vh,34px);margin-bottom:.55vh}
-      .bar{margin-top:.75vh}
-      .bar-track{position:relative;height:3.3vh;min-height:16px;border-radius:9px;background:var(--mtn-sky)}
+        border-radius:999px;padding:.45vh .9vw;font-weight:700;line-height:1.15;
+        font-size:clamp(15px,2.85vh,31px);margin-bottom:.9vh}
+      .monthly .big{margin:.7vh 0 .35vh}
+      .bar{margin-top:.65vh}
+      .bar-track{position:relative;height:3.1vh;min-height:16px;border-radius:9px;background:var(--mtn-sky)}
       .bar-net{position:absolute;inset:0 auto 0 0;width:72.5%;border-radius:9px;background:var(--ink)}
       .bar-labels{display:flex;justify-content:space-between;gap:1vw;margin-top:.65vh;
-        font-size:clamp(16px,3.15vh,34px);font-weight:700;color:var(--ink-soft);font-variant-numeric:tabular-nums;line-height:1.15}
-      .bar-labels strong{color:var(--ink);font-weight:800}
-      .monthly-sales{margin:.85vh 0 0;font-size:clamp(17px,3.45vh,38px);font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
-      .monthly-sales strong{font-weight:800}
+        font-size:clamp(16px,3.15vh,34px);font-weight:600;color:var(--ink-soft);font-variant-numeric:tabular-nums;line-height:1.15}
+      .bar-labels strong{color:var(--ink);font-weight:700}
+      .monthly-sales{margin:.6vh 0 0;font-size:clamp(17px,3.45vh,38px);font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}
+      .monthly-sales strong{font-weight:700}
 
       /* Lifetime sales: items, then dollars, then the tee row */
-      .lifetime-amount{margin:.9vh 0 0;font-size:clamp(26px,5.4vh,60px);font-weight:800;line-height:1.02;white-space:nowrap;font-variant-numeric:tabular-nums}
-      .total-label{margin:.25vh 0 0;font-size:clamp(15px,3vh,33px);font-weight:700;color:var(--ink-soft);line-height:1.15}
+      .lifetime-amount{margin:.75vh 0 0;font-size:clamp(26px,5.4vh,60px);font-weight:800;line-height:1.02;white-space:nowrap;font-variant-numeric:tabular-nums}
+      .total-label{margin:.25vh 0 0;font-size:clamp(15px,3vh,33px);font-weight:600;color:var(--ink-soft);line-height:1.15}
       .tees{display:flex;gap:.6vw;margin-top:1.15vh}
-      .tees svg{flex:1 1 0;height:5.6vh;min-height:28px}
+      .tees svg{flex:1 1 0;height:5.3vh;min-height:28px}
 
       /* Sales per month: line graph, current month dashed (partial) */
-      .chart{justify-content:center}
+      .chart{justify-content:center;padding-left:.8vw;padding-right:.8vw}
+      .chart-head,.chart .note{padding:0 .6vw}
       .chart-head{display:flex;align-items:baseline;justify-content:space-between;gap:1vw;flex-wrap:wrap}
-      .chart-head span{color:var(--ink-soft);font-weight:700;font-size:clamp(15px,3vh,33px);white-space:nowrap;line-height:1.15}
-      .chart-head span strong{color:var(--sun);font-weight:800}
+      .chart-head span{color:var(--ink-soft);font-weight:600;font-size:clamp(15px,3vh,33px);white-space:nowrap;line-height:1.15}
+      .chart-head span strong{color:var(--sun);font-weight:700}
       .chart svg{width:100%;height:20.8vh;min-height:96px;margin-top:.35vh}
       .chart text{font-family:inherit}
       .chart .note{font-size:clamp(15px,2.95vh,32px);margin-top:.35vh}
 
       /* Inventory: donut + legend, one cell of the 2x2 on the right */
-      .inventory{flex-direction:row;align-items:center;justify-content:center;gap:1.1vw;padding:1.35vh 1.2vw}
-      .donut{flex:0 0 auto;height:17.5vh;min-height:88px;aspect-ratio:1}
+      .inventory{flex-direction:row;align-items:center;justify-content:center;gap:1.1vw;padding:1.1vh 1.25vw}
+      .donut{flex:0 0 auto;height:20.1vh;min-height:88px;aspect-ratio:1}
       .donut text{font-family:inherit;fill:var(--ink)}
       .inv-copy{min-width:0}
-      .inv-copy .big{font-size:clamp(26px,5.5vh,60px);line-height:1.04;margin:.55vh 0 .9vh}
+      .inv-copy .big{font-size:clamp(24px,4.9vh,54px);font-weight:700;line-height:1.04;margin:.55vh 0 .9vh}
       .legend{display:flex;flex-direction:column;align-items:flex-start;gap:.75vh;
-        font-size:clamp(17px,3.5vh,38px);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+        font-size:clamp(17px,3.5vh,38px);font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
       .legend span{display:inline-flex;align-items:center;gap:.55vw;white-space:nowrap}
       .swatch{width:2.6vh;height:2.6vh;min-width:13px;min-height:13px;border-radius:5px;flex:0 0 auto}
-      .legend strong{font-weight:800}
+      .legend strong{font-weight:700}
 
       /* Current month strip: date range, sales, dollars, one dot per sale */
       .strip{
         flex:0 0 auto;display:flex;align-items:center;gap:1.6vw;
-        background:var(--tan-soft);border:1.5px solid var(--line);border-radius:14px;
-        padding:1vh 1.6vw;font-size:clamp(18px,3.7vh,40px);font-weight:600;line-height:1.2;
+        background:var(--tan-soft);border:1.25px solid var(--line);border-radius:14px;
+        padding:.65vh 1.6vw;font-size:clamp(18px,3.7vh,40px);font-weight:600;line-height:1.2;
       }
       .strip p{margin:0;white-space:nowrap}
       .strip .sep{border-left:2px solid var(--tan);padding-left:1.6vw}
-      .strip strong{font-weight:800;font-variant-numeric:tabular-nums}
+      .strip strong{font-weight:700;font-variant-numeric:tabular-nums}
       .dots{display:flex;gap:.55vw;flex:0 0 auto;margin-left:auto}
       .dots i{width:2.1vh;height:2.1vh;min-width:11px;min-height:11px;border-radius:50%;background:var(--sun)}
       .dots i:nth-child(even){background:var(--mtn-dusty)}
 
       .mountains{display:block;width:100%;flex:0 0 auto}
-      .foot{height:1.15vh}
+      .foot{height:5.8vh}
 
       /* Portrait phones: stack and let it scroll rather than squeeze */
       @media (max-aspect-ratio: 1/1), (max-width:640px){
@@ -169,12 +171,13 @@
         .head-meta span{font-size:17px}
         .label{font-size:16.5px}
         .note{font-size:19px}
-        .badge,.bar-labels,.track-labels{font-size:18px}
+        .bar-labels,.track-labels{font-size:18px}
+        .badge{font-size:16.5px}
         .monthly-sales{font-size:20px}
         .legend{font-size:20px}
         .chart-head span,.chart .note{font-size:17px}
         .chart svg{height:205px}
-        .inv-copy .big{font-size:36px}
+        .inv-copy .big{font-size:33px}
         .strip{font-size:20px;flex-wrap:wrap}
         .strip p{white-space:normal}
         .strip .sep{border-left:none;padding-left:0}
@@ -188,9 +191,9 @@
         .total-label{font-size:18px}
         .tees svg{height:38px}
         .inventory{flex-direction:column;align-items:flex-start;gap:14px}
-        .donut{height:165px}
+        .donut{height:190px}
         .dots{margin-left:0}
-        .foot{height:36px}
+        .foot{height:52px}
       }
       @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
     </style>
@@ -229,7 +232,7 @@
           </svg>
         </section>
 
-        <section class="card stat" aria-label="November final: $388.39 net from $535.43 sold, 178 monthly sales, second-best month yet">
+        <section class="card stat monthly" aria-label="November final: $388.39 net from $535.43 sold, 178 monthly sales, second-best month yet">
           <div class="badge">2nd-best month yet</div>
           <div class="label">November &middot; Final</div>
           <div class="big" data-fit>$388.39</div>
@@ -258,35 +261,35 @@
 
         <section class="card chart" aria-label="Sales per month, dollars sold: July $93.00, August $239.50, September $638.45, October $273.19, November $535.43, December so far $57.15. Best month: September. December in progress.">
           <div class="chart-head"><div class="label">Sales per month</div><span>Best month: <strong>September</strong></span></div>
-          <svg viewBox="0 0 360 150" aria-hidden="true" focusable="false">
-            <line x1="24" y1="78" x2="336" y2="78" stroke="var(--line)" stroke-width="1.75" stroke-dasharray="4 5"></line>
-            <path d="M36,109.2 L94,89 L152,34 L210,84.3 L268,48.2 L326,114.1 L326,122 L36,122 Z" fill="var(--mtn-sky)" opacity=".45"></path>
-            <line x1="24" y1="122" x2="336" y2="122" stroke="var(--line)" stroke-width="2.5"></line>
-            <polyline points="36,109.2 94,89 152,34 210,84.3 268,48.2" fill="none" stroke="var(--sun)" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"></polyline>
-            <line x1="268" y1="48.2" x2="326" y2="114.1" stroke="var(--sun)" stroke-width="5.5" stroke-dasharray="2.5 8" stroke-linecap="round"></line>
+          <svg viewBox="0 0 360 132" aria-hidden="true" focusable="false">
+            <line x1="8" y1="68" x2="352" y2="68" stroke="var(--line)" stroke-width="1.75" stroke-dasharray="4 5"></line>
+            <path d="M20,97.5 L84,80.9 L148,35.8 L212,77.1 L276,47.5 L340,101.5 L340,108 L20,108 Z" fill="var(--mtn-sky)" opacity=".45"></path>
+            <line x1="8" y1="108" x2="352" y2="108" stroke="var(--line)" stroke-width="2.5"></line>
+            <polyline points="20,97.5 84,80.9 148,35.8 212,77.1 276,47.5" fill="none" stroke="var(--sun)" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"></polyline>
+            <line x1="276" y1="47.5" x2="340" y2="101.5" stroke="var(--sun)" stroke-width="5.5" stroke-dasharray="2.5 8" stroke-linecap="round"></line>
             <g fill="#fff" stroke="var(--sun)" stroke-width="4">
-              <circle cx="36" cy="109.2" r="6.5"></circle>
-              <circle cx="94" cy="89" r="6.5"></circle>
-              <circle cx="152" cy="34" r="7.5"></circle>
-              <circle cx="210" cy="84.3" r="6.5"></circle>
-              <circle cx="268" cy="48.2" r="7.5"></circle>
-              <circle cx="326" cy="114.1" r="6.5"></circle>
+              <circle cx="20" cy="97.5" r="6.5"></circle>
+              <circle cx="84" cy="80.9" r="6.5"></circle>
+              <circle cx="148" cy="35.8" r="7.5"></circle>
+              <circle cx="212" cy="77.1" r="6.5"></circle>
+              <circle cx="276" cy="47.5" r="7.5"></circle>
+              <circle cx="340" cy="101.5" r="6.5"></circle>
             </g>
-            <g font-size="23.5" font-weight="800" fill="var(--ink)" text-anchor="middle" style="font-variant-numeric:tabular-nums">
-              <text x="36" y="95">$93</text>
-              <text x="90" y="66">$240</text>
-              <text x="152" y="20" fill="var(--sun)">$638</text>
-              <text x="214" y="56">$273</text>
-              <text x="268" y="34">$535</text>
-              <text x="352" y="94" text-anchor="end">$57</text>
+            <g font-size="23.5" font-weight="700" fill="var(--ink)" text-anchor="middle" style="font-variant-numeric:tabular-nums">
+              <text x="6" y="82" text-anchor="start">$93</text>
+              <text x="78" y="54">$240</text>
+              <text x="148" y="20" fill="var(--sun)">$638</text>
+              <text x="212" y="48">$273</text>
+              <text x="276" y="30">$535</text>
+              <text x="358" y="76" text-anchor="end">$57</text>
             </g>
-            <g font-size="21.5" font-weight="700" fill="var(--ink-soft)" text-anchor="middle">
-              <text x="36" y="144">Jul</text>
-              <text x="94" y="144">Aug</text>
-              <text x="152" y="144">Sep</text>
-              <text x="210" y="144">Oct</text>
-              <text x="268" y="144">Nov</text>
-              <text x="326" y="144">Dec*</text>
+            <g font-size="21.5" font-weight="600" fill="var(--ink-soft)" text-anchor="middle">
+              <text x="20" y="128">Jul</text>
+              <text x="84" y="128">Aug</text>
+              <text x="148" y="128">Sep</text>
+              <text x="212" y="128">Oct</text>
+              <text x="276" y="128">Nov</text>
+              <text x="358" y="128" text-anchor="end">Dec*</text>
             </g>
           </svg>
           <p class="note">*December in progress</p>
@@ -299,7 +302,7 @@
             <circle id="donutActive" cx="70" cy="70" r="52" fill="none" stroke="var(--sun)" stroke-width="24"
               stroke-dasharray="170.7 326.7" transform="rotate(-90 70 70)"></circle>
             <text x="70" y="68" text-anchor="middle" font-size="40" font-weight="800">291</text>
-            <text x="70" y="93" text-anchor="middle" font-size="17.5" font-weight="700">listings</text>
+            <text x="70" y="93" text-anchor="middle" font-size="17.5" font-weight="600">listings</text>
           </svg>
           <div class="inv-copy">
             <div class="label">Inventory</div>
@@ -320,10 +323,10 @@
       </div>
 
       <svg class="mountains foot" viewBox="0 0 1200 42" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-        <path d="M0,24 L110,10 L210,22 L320,7 L430,21 L540,12 L650,23 L760,8 L870,22 L980,11 L1090,23 L1200,14 L1200,42 L0,42 Z" fill="var(--mtn-tan)"></path>
-        <circle cx="985" cy="17" r="10" fill="var(--sun)"></circle>
-        <path d="M0,29 L130,18 L250,28 L380,16 L510,29 L640,19 L770,30 L900,18 L1030,29 L1200,21 L1200,42 L0,42 Z" fill="var(--mtn-sky)"></path>
-        <path d="M0,34 L150,25 L300,33 L450,24 L600,34 L750,26 L900,35 L1050,27 L1200,33 L1200,42 L0,42 Z" fill="var(--mtn-dusty)"></path>
+        <path d="M0,20 L110,7 L210,17 L320,4 L430,16 L540,8 L650,18 L760,5 L870,17 L980,8 L1090,18 L1200,10 L1200,42 L0,42 Z" fill="var(--mtn-tan)"></path>
+        <circle cx="985" cy="14" r="8.5" fill="var(--sun)"></circle>
+        <path d="M0,27 L130,16 L250,25 L380,14 L510,26 L640,17 L770,27 L900,16 L1030,26 L1200,19 L1200,42 L0,42 Z" fill="var(--mtn-sky)"></path>
+        <path d="M0,33 L150,24 L300,32 L450,23 L600,33 L750,25 L900,34 L1050,26 L1200,32 L1200,42 L0,42 Z" fill="var(--mtn-dusty)"></path>
         <path d="M0,38 L200,32 L420,38 L640,32 L860,38 L1200,33 L1200,42 L0,42 Z" fill="var(--mtn-dark)"></path>
       </svg>
     </main>
