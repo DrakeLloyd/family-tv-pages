@@ -86,7 +86,7 @@
       .profit{grid-row:1 / span 2;padding-bottom:0;justify-content:space-between;gap:1vh}
       .profit .big{font-size:clamp(48px,min(13vh,6vw),124px);color:var(--sun);white-space:nowrap;margin:.7vh 0 0}
       .track{position:relative;height:3vh;min-height:15px;border-radius:999px;background:var(--surface-2)}
-      .fill{position:absolute;inset:0 auto 0 0;width:77.9%;border-radius:999px;background:var(--sun)}
+      .fill{position:absolute;inset:0 auto 0 0;width:84.1%;border-radius:999px;background:var(--sun)}
       .fill::after{content:"";position:absolute;right:-1.4vh;top:50%;transform:translateY(-50%);
         width:4.2vh;height:4.2vh;min-width:20px;min-height:20px;border-radius:50%;
         background:var(--sun);border:.55vh solid #fff;box-shadow:0 1px 5px rgba(34,54,79,.28)}
@@ -203,25 +203,25 @@
       <header>
         <div><h1><span class="script">Blank Space</span><span class="caps">Apparel</span></h1><p class="tagline">Quality blanks. Endless possibilities.</p></div>
         <p class="head-meta">
-          <strong>Updated December 13, 2026</strong>
+          <strong>Updated December 20, 2026</strong>
           <span>Updates Sunday evenings</span>
         </p>
       </header>
 
       <div class="grid">
-        <section class="card profit" id="profitCard" tabindex="0" data-profit="779.37" data-goal="1000"
-                 aria-label="Profit: $779.37, 78% of the $1,000 goal, $220.63 to go">
+        <section class="card profit" id="profitCard" tabindex="0" data-profit="841.47" data-goal="1000"
+                 aria-label="Profit: $841.47, 84% of the $1,000 goal, $158.53 to go">
           <div>
             <div class="label">Profit</div>
-            <div class="big" data-fit>$779.37</div>
+            <div class="big" data-fit>$841.47</div>
           </div>
           <div class="progress" aria-hidden="true">
             <div class="track"><div class="fill" id="profitFill"></div></div>
             <div class="track-labels"><span>$0</span><span id="goalLabel">$1,000</span></div>
           </div>
           <div>
-            <p class="pct"><strong id="profitPct">78%</strong> of goal</p>
-            <p class="remaining" id="profitRemaining"><strong>$220.63</strong> to go</p>
+            <p class="pct"><strong id="profitPct">84%</strong> of goal</p>
+            <p class="remaining" id="profitRemaining"><strong>$158.53</strong> to go</p>
           </div>
           <svg class="mountains" viewBox="0 0 600 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
             <path d="M0,66 L90,34 L180,60 L270,26 L360,58 L450,38 L540,62 L600,44 L600,120 L0,120 Z" fill="var(--mtn-tan)"></path>
@@ -243,10 +243,10 @@
           <p class="monthly-sales"><strong>178</strong> monthly sales</p>
         </section>
 
-        <section class="card stat" aria-label="Since July 2026: 763 items sold, $1,836.72 in total sales">
+        <section class="card stat" aria-label="Since July 2026: 776 items sold, $1,905.72 in total sales">
           <div class="label">Since July 2026</div>
-          <div class="big" data-fit>763 <span class="unit">items sold</span></div>
-          <div class="lifetime-amount" data-fit>$1,836.72</div>
+          <div class="big" data-fit>776 <span class="unit">items sold</span></div>
+          <div class="lifetime-amount" data-fit>$1,905.72</div>
           <p class="total-label">Total sales</p>
           <div class="tees" aria-hidden="true">
             <svg viewBox="0 0 48 48"><path d="M17 7 L6 15 L12 23 L16 20 L16 41 L32 41 L32 20 L36 23 L42 15 L31 7 C29 12 19 12 17 7 Z" fill="var(--mtn-dusty)"/></svg>
@@ -259,21 +259,21 @@
           </div>
         </section>
 
-        <section class="card chart" aria-label="Sales per month, dollars sold: July $93.00, August $239.50, September $638.45, October $273.19, November $535.43, December so far $57.15. Best month: September. December in progress.">
+        <section class="card chart" aria-label="Sales per month, dollars sold: July $93.00, August $239.50, September $638.45, October $273.19, November $535.43, December so far $126.15. Best month: September. December in progress.">
           <div class="chart-head"><div class="label">Sales per month</div><span>Best month: <strong>September</strong></span></div>
           <svg viewBox="0 0 360 132" aria-hidden="true" focusable="false">
             <line x1="8" y1="68" x2="352" y2="68" stroke="var(--line)" stroke-width="1.75" stroke-dasharray="4 5"></line>
-            <path d="M20,97.5 L84,80.9 L148,35.8 L212,77.1 L276,47.5 L340,101.5 L340,108 L20,108 Z" fill="var(--mtn-sky)" opacity=".45"></path>
+            <path d="M20,97.5 L84,80.9 L148,35.8 L212,77.1 L276,47.5 L340,93.7 L340,108 L20,108 Z" fill="var(--mtn-sky)" opacity=".45"></path>
             <line x1="8" y1="108" x2="352" y2="108" stroke="var(--line)" stroke-width="2.5"></line>
             <polyline points="20,97.5 84,80.9 148,35.8 212,77.1 276,47.5" fill="none" stroke="var(--sun)" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"></polyline>
-            <line x1="276" y1="47.5" x2="340" y2="101.5" stroke="var(--sun)" stroke-width="5.5" stroke-dasharray="2.5 8" stroke-linecap="round"></line>
+            <line x1="276" y1="47.5" x2="340" y2="93.7" stroke="var(--sun)" stroke-width="5.5" stroke-dasharray="2.5 8" stroke-linecap="round"></line>
             <g fill="#fff" stroke="var(--sun)" stroke-width="4">
               <circle cx="20" cy="97.5" r="6.5"></circle>
               <circle cx="84" cy="80.9" r="6.5"></circle>
               <circle cx="148" cy="35.8" r="7.5"></circle>
               <circle cx="212" cy="77.1" r="6.5"></circle>
               <circle cx="276" cy="47.5" r="7.5"></circle>
-              <circle cx="340" cy="101.5" r="6.5"></circle>
+              <circle cx="340" cy="93.7" r="6.5"></circle>
             </g>
             <g font-size="23.5" font-weight="700" fill="var(--ink)" text-anchor="middle" style="font-variant-numeric:tabular-nums">
               <text x="6" y="82" text-anchor="start">$93</text>
@@ -281,7 +281,7 @@
               <text x="148" y="20" fill="var(--sun)">$638</text>
               <text x="212" y="48">$273</text>
               <text x="276" y="30">$535</text>
-              <text x="358" y="76" text-anchor="end">$57</text>
+              <text x="358" y="70" text-anchor="end">$126</text>
             </g>
             <g font-size="21.5" font-weight="600" fill="var(--ink-soft)" text-anchor="middle">
               <text x="20" y="128">Jul</text>
@@ -295,31 +295,31 @@
           <p class="note">*December in progress</p>
         </section>
 
-        <section class="card inventory" id="inventoryCard" data-active="152" data-sold-out="139"
-                 aria-label="Inventory: about half sold. 291 listings in total, 152 active and 139 sold out">
+        <section class="card inventory" id="inventoryCard" data-active="168" data-sold-out="140"
+                 aria-label="Inventory: nearly half sold. 308 listings in total, 168 active and 140 sold out">
           <svg class="donut" viewBox="0 0 140 140" aria-hidden="true" focusable="false">
             <circle cx="70" cy="70" r="52" fill="none" stroke="var(--mtn-sky)" stroke-width="24"></circle>
             <circle id="donutActive" cx="70" cy="70" r="52" fill="none" stroke="var(--sun)" stroke-width="24"
-              stroke-dasharray="170.7 326.7" transform="rotate(-90 70 70)"></circle>
-            <text x="70" y="68" text-anchor="middle" font-size="40" font-weight="800">291</text>
+              stroke-dasharray="178.2 148.5" transform="rotate(-90 70 70)"></circle>
+            <text x="70" y="68" text-anchor="middle" font-size="40" font-weight="800">308</text>
             <text x="70" y="93" text-anchor="middle" font-size="17.5" font-weight="600">listings</text>
           </svg>
           <div class="inv-copy">
             <div class="label">Inventory</div>
-            <div class="big">About half sold</div>
+            <div class="big">Nearly half sold</div>
             <div class="legend">
-              <span><i class="swatch" style="background:var(--sun)"></i><strong>152</strong> active</span>
-              <span><i class="swatch" style="background:var(--mtn-sky)"></i><strong>139</strong> sold out</span>
+              <span><i class="swatch" style="background:var(--sun)"></i><strong>168</strong> active</span>
+              <span><i class="swatch" style="background:var(--mtn-sky)"></i><strong>140</strong> sold out</span>
             </div>
           </div>
         </section>
       </div>
 
       <div class="strip">
-        <p><strong>December 1&ndash;13</strong></p>
-        <p class="sep"><strong>14</strong> sales</p>
-        <p class="sep"><strong>$57.15</strong> sold</p>
-        <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p><strong>December 1&ndash;20</strong></p>
+        <p class="sep"><strong>27</strong> sales</p>
+        <p class="sep"><strong>$126.15</strong> sold</p>
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
 
       <svg class="mountains foot" viewBox="0 0 1200 42" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
