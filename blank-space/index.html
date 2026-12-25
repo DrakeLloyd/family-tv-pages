@@ -16,7 +16,7 @@
         --surface-2: #f1ede3;
         --ink: #22364f;
         --ink-soft: #46586c;
-        --line: #ddd5c6;
+        --line: #e7e0d2;
         --accent: #263d59;
         --accent-ink: #ffffff;
         --accent-soft: #e7eef3;
@@ -31,7 +31,7 @@
         --mtn-dusty: #7ba5bc;
         --mtn-slate: #61798c;
         --mtn-dark: #476173;
-        --shadow: 0 1px 3px rgba(34, 54, 79, 0.08), 0 6px 18px rgba(34, 54, 79, 0.05);
+        --shadow: 0 1px 2px rgba(34, 54, 79, 0.04), 0 4px 14px rgba(34, 54, 79, 0.035);
       }
       * { box-sizing: border-box; }
       html { -webkit-text-size-adjust: 100%; }
@@ -44,30 +44,30 @@
         line-height: 1.5;
       }
       .wrap {
-        max-width: 880px;
+        max-width: 800px;
         margin: 0 auto;
-        padding: 28px 20px 0;
+        padding: 36px 20px 0;
       }
       h2 {
-        font-size: 1.35rem;
+        font-size: 1.28rem;
         font-weight: 700;
-        margin: 0 0 4px;
+        margin: 0 0 2px;
         color: var(--ink);
       }
       .section-sub {
         color: var(--ink-soft);
-        font-size: 0.98rem;
-        margin: 0 0 16px;
+        font-size: 0.97rem;
+        margin: 0 0 20px;
       }
 
       /* ---------- Brand hero header ---------- */
       .hero {
         background: var(--surface);
         border: 1px solid var(--line);
-        border-radius: 12px;
+        border-radius: 18px;
         box-shadow: var(--shadow);
         overflow: hidden;
-        margin-bottom: 16px;
+        margin-bottom: 22px;
       }
       .hero-text {
         text-align: center;
@@ -77,7 +77,7 @@
       .hero .script {
         display: block;
         font-family: "Yellowtail", "Segoe Script", cursive;
-        font-size: 3.4rem;
+        font-size: 3.1rem;
         line-height: 1.05;
         color: var(--ink);
       }
@@ -115,9 +115,9 @@
         align-items: flex-start;
         justify-content: space-between;
         gap: 6px 24px;
-        padding: 0 4px 16px;
-        border-bottom: 2px solid var(--ink);
-        margin-bottom: 22px;
+        padding: 0 4px 20px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 30px;
       }
       .who { margin: 0; color: var(--ink-soft); font-size: 1rem; }
       .who strong { color: var(--ink); }
@@ -135,10 +135,10 @@
         background: var(--surface);
         color: var(--ink);
         border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 26px 28px 24px;
+        border-radius: 18px;
+        padding: 34px 32px 30px;
         box-shadow: var(--shadow);
-        margin-bottom: 26px;
+        margin-bottom: 34px;
       }
       .banner .label {
         font-weight: 700;
@@ -148,7 +148,7 @@
         color: var(--ink-soft);
       }
       .banner .big {
-        font-size: 2.6rem;
+        font-size: 3.3rem;
         font-weight: 800;
         line-height: 1.1;
         margin: 6px 0 4px;
@@ -162,27 +162,26 @@
         margin-top: 20px;
       }
       .banner-stat {
-        background: var(--surface-2);
-        border-radius: 8px;
-        padding: 12px 14px;
+        border-top: 1px solid var(--line);
+        padding: 14px 2px 0;
       }
-      .banner-stat .n { font-size: 1.5rem; font-weight: 700; line-height: 1.15; color: var(--ink); }
+      .banner-stat .n { font-size: 1.3rem; font-weight: 600; line-height: 1.15; color: var(--ink); }
       .banner-stat .t { font-size: 0.92rem; color: var(--ink-soft); }
 
       /* ---------- Cards & sections ---------- */
-      section { margin-bottom: 30px; }
+      section { margin-bottom: 38px; }
       .card {
         background: var(--surface);
         border: 1px solid var(--line);
-        border-radius: 10px;
+        border-radius: 18px;
         box-shadow: var(--shadow);
-        padding: 22px 24px;
+        padding: 28px 30px;
       }
       .duo {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 18px;
-        margin-bottom: 30px;
+        margin-bottom: 38px;
       }
       .duo .card { margin: 0; }
       .stat-label {
@@ -193,8 +192,8 @@
         color: var(--ink-soft);
       }
       .stat-big {
-        font-size: 2.6rem;
-        font-weight: 800;
+        font-size: 2.15rem;
+        font-weight: 700;
         line-height: 1.1;
         margin: 4px 0 2px;
         color: var(--ink);
@@ -207,7 +206,7 @@
         font-size: 1.05rem;
       }
       table.ledger td {
-        padding: 9px 4px;
+        padding: 11px 4px;
         border-bottom: 1px solid var(--line);
         vertical-align: top;
       }
@@ -219,12 +218,12 @@
       }
       table.ledger tr.total td {
         border-bottom: none;
-        border-top: 2px solid var(--ink);
+        border-top: 1px solid var(--ink-soft);
         font-weight: 700;
-        font-size: 1.15rem;
-        padding-top: 12px;
+        font-size: 1.12rem;
+        padding-top: 14px;
       }
-      table.ledger tr.total td:last-child { color: var(--sun); }
+      table.ledger tr.total td:last-child { color: var(--ink); }
       .neg { color: inherit; }
 
       ul.payouts { list-style: none; margin: 0; padding: 0; }
@@ -238,25 +237,25 @@
         font-size: 1.08rem;
       }
       ul.payouts li:last-child { border-bottom: none; }
-      ul.payouts .amt { font-weight: 700; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+      ul.payouts .amt { font-weight: 600; font-size: 1.12rem; font-variant-numeric: tabular-nums; }
       ul.payouts .date { color: var(--ink-soft); }
       .payout-total {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
-        border-top: 2px solid var(--ink);
-        padding: 12px 4px 0;
+        border-top: 1px solid var(--ink-soft);
+        padding: 14px 4px 0;
         font-weight: 700;
         font-size: 1.15rem;
       }
-      .payout-total .amt { color: var(--sun); font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+      .payout-total .amt { color: var(--ink); font-size: 1.22rem; font-variant-numeric: tabular-nums; }
 
       .cost-note {
-        background: var(--tan-soft);
-        border-radius: 8px;
-        padding: 12px 16px;
-        margin-top: 16px;
+        border-left: 3px solid var(--tan);
+        padding: 2px 0 2px 16px;
+        margin-top: 20px;
         font-size: 0.98rem;
+        color: var(--ink-soft);
       }
       .cost-note p { margin: 0; }
 
@@ -280,7 +279,7 @@
       .swatch { width: 14px; height: 14px; border-radius: 4px; flex: 0 0 auto; position: relative; top: 1px; }
       .sw-active { background: var(--mtn-dusty); }
       .sw-sold { background: var(--tan); }
-      .inv-row .n { font-size: 1.7rem; font-weight: 800; line-height: 1; }
+      .inv-row .n { font-size: 1.55rem; font-weight: 700; line-height: 1; }
       .inv-row .t { color: var(--ink-soft); }
       .inv-total { font-size: 1.05rem; color: var(--ink-soft); margin-top: 14px; }
       .inv-total strong { color: var(--ink); font-size: 1.2rem; }
@@ -288,11 +287,11 @@
       /* ---------- Trend & forecast ---------- */
       .trend-wrap { margin: 18px 0 6px; }
       .trend-note {
-        background: var(--surface-2);
-        border-radius: 8px;
-        padding: 14px 16px;
+        border-left: 3px solid var(--mtn-sky);
+        padding: 2px 0 2px 16px;
         font-size: 1rem;
-        margin-top: 16px;
+        color: var(--ink-soft);
+        margin-top: 20px;
       }
       .trend-note p { margin: 0 0 8px; }
       .trend-note p:last-child { margin-bottom: 0; }
@@ -303,10 +302,8 @@
         margin-top: 18px;
       }
       .forecast-box {
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        padding: 16px;
-        background: var(--surface);
+        border-top: 1px solid var(--line);
+        padding: 18px 2px 0;
       }
       .forecast-box .fb-label {
         font-size: 0.9rem;
@@ -316,28 +313,24 @@
         color: var(--ink-soft);
       }
       .forecast-box .fb-big {
-        font-size: 1.9rem;
-        font-weight: 800;
+        font-size: 1.75rem;
+        font-weight: 700;
         line-height: 1.1;
         margin: 6px 0 4px;
       }
       .forecast-box .fb-sub { color: var(--ink-soft); font-size: 0.98rem; margin: 0; }
       .forecast-total {
-        margin-top: 14px;
-        background: var(--accent-soft);
-        border-radius: 8px;
-        padding: 16px;
+        margin-top: 22px;
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
         font-size: 1.08rem;
       }
       .forecast-total strong { font-size: 1.2rem; }
       .estimate-label {
         display: inline-block;
-        background: var(--tan-soft);
-        color: var(--ink);
-        font-weight: 700;
+        color: var(--ink-soft);
+        font-weight: 600;
         font-size: 0.92rem;
-        padding: 6px 10px;
-        border-radius: 999px;
         margin-bottom: 10px;
       }
 
@@ -349,26 +342,24 @@
         margin-top: 16px;
       }
       .whatif-box {
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        padding: 16px;
+        border-top: 1px solid var(--line);
+        padding: 18px 2px 0;
         text-align: left;
       }
-      .whatif-box.highlight { background: var(--accent-soft); border-color: var(--mtn-dusty); }
+      .whatif-box.highlight { border-top: 2px solid var(--mtn-dusty); }
       .whatif-box .wb-label { font-weight: 700; font-size: 0.95rem; color: var(--ink-soft); }
       .whatif-box .wb-big {
-        font-size: 1.85rem;
-        font-weight: 800;
+        font-size: 1.7rem;
+        font-weight: 700;
         line-height: 1.1;
         margin: 6px 0 4px;
       }
-      .whatif-box.highlight .wb-big { color: var(--sun); }
+      .whatif-box.highlight .wb-big { color: var(--ink); }
       .whatif-box .wb-sub { color: var(--ink-soft); font-size: 0.95rem; margin: 0; }
       .whatif-framing {
-        margin-top: 16px;
-        background: var(--tan-soft);
-        border-radius: 8px;
-        padding: 14px 16px;
+        margin-top: 22px;
+        border-left: 3px solid var(--tan);
+        padding: 2px 0 2px 16px;
         font-size: 1.05rem;
       }
       .whatif-framing p { margin: 0; }
@@ -395,18 +386,18 @@
       .foot-mountains { display: block; width: 100%; height: auto; margin-top: 10px; }
 
       @media (max-width: 620px) {
-        .wrap { padding: 20px 14px 0; }
+        .wrap { padding: 24px 14px 0; }
         .hero-text { padding: 24px 16px 2px; }
         .hero .script { font-size: 2.6rem; }
         .hero .caps { font-size: 0.92rem; letter-spacing: 0.26em; text-indent: 0.26em; }
         .hero .caps::before, .hero .caps::after { width: 30px; }
         .asof { text-align: left; }
-        .banner { padding: 22px 18px 20px; }
-        .banner .big { font-size: 2.1rem; }
-        .banner-grid { grid-template-columns: 1fr; gap: 10px; }
+        .banner { padding: 28px 22px 26px; }
+        .banner .big { font-size: 2.7rem; }
+        .banner-grid { grid-template-columns: 1fr; gap: 12px; }
         .duo { grid-template-columns: 1fr; }
-        .stat-big { font-size: 2.2rem; }
-        .card { padding: 18px 16px; }
+        .stat-big { font-size: 2rem; }
+        .card { padding: 24px 20px; }
         .inv-flex { gap: 18px; }
         .forecast-grid { grid-template-columns: 1fr; }
         .whatif-grid { grid-template-columns: 1fr; }
@@ -456,7 +447,7 @@
       <div class="banner" role="region" aria-label="Profit summary">
         <div class="label">Profit so far</div>
         <div class="big">$841.47</div>
-        <p>Your true profit to date — after all expenses, including the $450 in setup costs. Up $62.10 this week, with 13 items sold.</p>
+        <p>After all expenses, including the $450 setup costs. Up $62.10 this week (13 items sold).</p>
         <div class="banner-grid">
           <div class="banner-stat">
             <div class="n">$1,291.47</div>
@@ -478,7 +469,7 @@
         <div class="card">
           <div class="stat-label">Money owed to you right now</div>
           <div class="stat-big">$113.55</div>
-          <p class="stat-note">Your current balance at the store — December&rsquo;s earnings so far, coming to you in the next payout. November&rsquo;s earnings of $388.39 were paid out to you on Dec 1, so this balance is December&rsquo;s earnings so far. December&rsquo;s $93.50 rent and access fee hasn&rsquo;t posted yet — it posts at month-end, so this balance will drop by that amount when it does.</p>
+          <p class="stat-note">December&rsquo;s earnings so far, coming in your next payout (November&rsquo;s $388.39 was paid Dec 1). December&rsquo;s $93.50 rent and access fee posts at month-end, so this will drop by that amount then.</p>
         </div>
         <div class="card">
           <div class="stat-label">Store credit</div>
@@ -498,7 +489,7 @@
           <tr><td>Fees &amp; adjustments (none this week)</td><td>$0.00</td></tr>
           <tr class="total"><td>Your net for the week</td><td>$62.10</td></tr>
         </table>
-        <p class="stat-note" style="margin-top:14px;">A steadier week — 13 items sold for $69.00, right in the typical $40–$80 range. Thursday and Saturday were the best days (4 sales each, $26.00 and $20.00); Monday brought 2 sales for $8.00, Tuesday 1 for $5.00, and Friday 2 for $10.00. Wednesday and Sunday had no sales. No fees came out this week, so the full $62.10 was added to your balance.</p>
+        <p class="stat-note" style="margin-top:14px;">Right in the typical $40–$80 range. Thursday ($26.00) and Saturday ($20.00) were the best days, with 4 sales each; Monday $8.00, Tuesday $5.00, Friday $10.00, and no sales Wednesday or Sunday. No fees this week, so the full $62.10 went to your balance.</p>
       </section>
 
       <!-- This month -->
@@ -512,7 +503,7 @@
           <tr><td>Fees &amp; adjustments (rent &amp; access fee not yet charged)</td><td>$0.00</td></tr>
           <tr class="total"><td>Your earnings so far this month</td><td>$113.55</td></tr>
         </table>
-        <p class="stat-note" style="margin-top:14px;">December picked up this week — 27 items sold for $126.15 in the first three weeks. December&rsquo;s booth rent ($90.50) and access fee ($3.00) haven&rsquo;t posted yet; they post at month-end, so December&rsquo;s net will drop by $93.50 when they do. November is final: 178 items sold for $535.43, and after its $93.50 rent and access fee, November&rsquo;s net came to <strong>$388.39</strong> — up <strong>154.9%</strong> from October and your second-best month yet, behind only September. That $388.39 was paid out on Dec 1, so your current balance of $113.55 is December&rsquo;s earnings so far.</p>
+        <p class="stat-note" style="margin-top:14px;">December picked up this week. Its $93.50 rent and access fee posts at month-end, so the net will drop by that amount then. November is final at <strong>$388.39</strong> net (178 items, $535.43 sold) — up <strong>154.9%</strong> from October, your second-best month behind September — and was paid out Dec 1.</p>
       </section>
 
       <!-- Payouts -->
@@ -600,8 +591,8 @@
           <tr><td>Less: setup expenses</td><td class="neg">−$450.00</td></tr>
           <tr class="total"><td>True net income / profit to date</td><td>$841.47</td></tr>
         </table>
-        <p class="stat-note" style="margin-top:14px;">Of the $1,291.47 in portal net earnings, <strong>$1,177.92</strong> has already been paid out to you and <strong>$113.55</strong> is your current balance. After deducting the $450 setup expenses, your true profit to date is <strong>$841.47</strong>.</p>
-        <p class="stat-note" style="margin-top:8px;">Fees are shown net: gross rent and access charges were $467.50 (five months of $90.50 booth rent plus $3.00 access fee, July–November), less July&rsquo;s $90.50 first-month rent credit and plus $46.71 prorated July rent — a net $43.79 credit in your favor — for $423.71 in total.</p>
+        <p class="stat-note" style="margin-top:14px;">Of the $1,291.47 portal net, <strong>$1,177.92</strong> has been paid out and <strong>$113.55</strong> is your current balance.</p>
+        <p class="stat-note" style="margin-top:8px;">Fees are net: $467.50 in rent/access charges (July–November), less July&rsquo;s net $43.79 credit ($90.50 first-month credit, minus $46.71 prorated rent).</p>
       </section>
 
       <!-- Weekly revenue -->
@@ -684,7 +675,7 @@
           </svg>
         </div>
 
-        <p style="margin:10px 0 0;">The big spike in mid-September was one exceptional week — 290 items sold, many at low prices. A typical week is closer to $40–$80. This week&rsquo;s $69.00 — 13 items sold — landed right in that typical range. In total, the chart now covers 776 items sold for $1,905.72.</p>
+        <p style="margin:10px 0 0;">The mid-September spike was one exceptional week (290 items, many low-price). A typical week is $40–$80 — this week&rsquo;s $69.00 landed right there. Total so far: 776 items, $1,905.72.</p>
         <p class="stat-note" style="margin-top:8px;">The first week (Jul 20) is partial — the first sale was July 22.</p>
       </section>
 
@@ -728,9 +719,9 @@
             <text x="620" y="242" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">Dec</text>
             <text x="620" y="262" text-anchor="middle" font-size="13" fill="var(--ink-soft)">so far · 27 sales</text>
           </svg>
-          <p class="stat-note" style="margin-top:6px;">* July was a partial month — started Jul 16, first sale Jul 22 (31 sales, avg. price $3.00). August avg. price was $2.72. September avg. price was $1.63. October avg. price was $4.55. November: 178 sales, avg. price $3.01. December so far: 27 sales, avg. price $4.67.</p>
-          <p class="stat-note" style="margin-top:8px;">November is final: 178 sales and $535.43 sold, with its $93.50 rent and fee charged on Nov 30 — its $388.39 balance was paid out on Dec 1. It&rsquo;s your second-best month, behind only September. December&rsquo;s bar covers Dec 1–20, and its $93.50 rent and access fee has <strong>not posted yet</strong> (it posts at month-end, so December&rsquo;s net will drop by that amount).</p>
-          <p class="stat-note" style="margin-top:8px;">July is now fully explained: the +$90.50 first-month rent credit and the −$46.71 prorated July rent are both confirmed in the portal, dated July 1, 2026. Together they are the +$43.79 adjustment included in July&rsquo;s true net of $33.99 above and in your balance.</p>
+          <p class="stat-note" style="margin-top:6px;">* July was partial — started Jul 16, first sale Jul 22. Average prices: Jul $3.00 · Aug $2.72 · Sep $1.63 · Oct $4.55 · Nov $3.01 · Dec so far $4.67.</p>
+          <p class="stat-note" style="margin-top:8px;">November is final ($388.39, paid Dec 1) — second-best month, behind September. December covers Dec 1–20; its $93.50 rent/access fee has <strong>not posted yet</strong> and will reduce December&rsquo;s net at month-end.</p>
+          <p class="stat-note" style="margin-top:8px;">July includes a net +$43.79 adjustment (+$90.50 first-month rent credit, −$46.71 prorated rent), confirmed in the portal.</p>
         </div>
 
         <table class="ledger" style="margin-top:18px;">
@@ -743,8 +734,8 @@
         </table>
 
         <div class="trend-note">
-          <p><strong>About the growth:</strong> Net grew <strong>+259%</strong> from July to August and <strong>+294%</strong> from August to September — but that is <strong>not</strong> a usable growth trend. July was only a half month, and September was an unusual spike of 392 mostly low-price items ($1.63 average, vs. $4.55 in October). October came back down <strong>68.3%</strong> from September, to $152.37 — a more typical month. November then bounced back up <strong>154.9%</strong> from October, to $388.39 — helped by a big $229.53 week and a $146.40 Black Friday week — making it your second-best month after September.</p>
-          <p>With only about five months of history, a compound-growth forecast would be meaningless. That&rsquo;s why the 2027 forecast below is a <strong>range based on run rates</strong>, not a single growth line.</p>
+          <p><strong>About the growth:</strong> The early jumps (+259%, then +294%) aren&rsquo;t a real trend — July was a half month and September was a spike of 392 low-price items. October ($152.37, down 68.3%) was more typical; November bounced back to $388.39 (+154.9%), helped by a $229.53 week and a $146.40 Black Friday week.</p>
+          <p>So the 2027 forecast below is a <strong>range based on run rates</strong>, not a single growth line.</p>
         </div>
 
         <h3 style="font-size: 1.15rem; margin: 22px 0 4px;">Your monthly run rate</h3>
